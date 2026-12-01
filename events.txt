@@ -31,10 +31,14 @@
 2027-01-16 | 10:00〜 | 区民会館 | 班長会議(次期区長の候補者を推薦します) | Group leaders' meeting (the next district head candidate will be recommended) |
 2026-11-30 | | | 【締切】二小学区地区 親睦ゴルフ大会の参加申込(6組24名、定員になり次第締切。申込書は回覧をご覧ください) | [Deadline] Entries for the Ni-shogaku area friendly golf tournament (6 groups / 24 players, closing when full; see the circular for the entry form) |
 2027-01-18 | 8:42スタート | 江戸崎カントリークラブ(南コース) | 二小学区地区 第2回 親睦ゴルフ大会(参加費3,000円・プレー費8,750円(税込)・プレー後に表彰と懇親会) | 2nd friendly golf tournament of the Ni-shogaku area districts (entry 3,000 yen, green fee 8,750 yen incl. tax; awards and social gathering after play) | Edosaki Country Club (South Course)
-2026-12-01 | 午後 | 区民会館 | 牛久市の広報紙と回覧資料の配布 | Distribution of the city newsletter and circulars | Community hall
-2026-12-10 | 15:00〜 | | 本町見守りパトロール(本町防犯パトロール隊による区内パトロールとゴミ拾い) | Honmachi watch-over patrol (neighborhood patrol and litter pickup) |
-2026-12-13 | 10:00〜 | 区民会館 | 餅つき大会(区民による餅つきと親睦の会) | Rice-cake pounding (mochitsuki) event and social gathering | Community hall
-2026-12-25 | 13:00〜 | 区民会館 | 広報紙・回覧等の配布 | Distribution of the newsletter and circulars | Community hall
-2026-12-26 | 10:00〜 | 区民会館 | 区民会館の大掃除(区民有志による) | Year-end cleaning of the community hall (by volunteers) | Community hall
-2026-12-26 | 14:00〜 | 区民会館 | 運営委員会・役員会(役員による定例会議) | Steering committee and officers' regular meeting | Community hall
-2026-12-29 | | 区民会館 | 【休館】12月29日〜1月3日は、区民会館がお休みです | [Closed] The community hall is closed from Dec 29 to Jan 3 | Community hall
+
+# ---- 12月の回覧（令和8年12月1日） ----
+2026-12-01 | 午後 | 区民会館 | 広報紙・回覧資料の配布 | Distribution of city newsletters and circulars | Community hall
+2026-12-05 | 10:00〜 | 区民会館 | 区民会館清掃（対象の班は回覧をご確認ください） | Community hall cleaning (see the circular for assigned groups) | Community hall
+2026-12-12 | 10:00〜 | 区民会館 | 餅つき大会準備（区民有志による事前準備） | Preparation for the rice-cake pounding event by resident volunteers | Community hall
+2026-12-12 | 13:00〜 | 区民会館 | U楽団演奏会・シニアクラブ定例会（会員以外の方も歓迎） | U Ensemble concert and Senior Club meeting (non-members welcome) | Community hall
+2026-12-13 | 11:00〜（個別案内） | 本町区民会館駐車場 | 餅つき大会（雨天決行。月間行事表には10:00〜と記載されています） | Rice-cake pounding event (rain or shine; individual flyer says 11 AM, monthly schedule says 10 AM) | Honmachi Community Hall parking lot
+2026-12-19 | 10:00〜 | 区民会館 | 区民会館大清掃（班長・区民有志） | Year-end community hall cleaning by group leaders and resident volunteers | Community hall
+2026-12-25 | 13:00〜 | 区民会館 | 広報紙・回覧等の配布 | Distribution of newsletters and circulars | Community hall
+2026-12-26 | 12:00〜 | 区民会館 | 運営委員会・役員会 | Steering committee and officers' meeting | Community hall
+2026-12-29 | | 区民会館 | 【休館】12月29日〜1月3日 | [Closed] December 29 to January 3 | Community hall
