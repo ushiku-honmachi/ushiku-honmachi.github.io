@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="本町行政区">
-<meta name="build" content="20261212d">
+<meta name="build" content="20261212e">
 <script>
 /* 古いページが残っていたら、自動で最新に読み込み直す(開いた時と、アプリに戻った時) */
 (function () {
@@ -317,10 +317,8 @@
   .yu-karaoke-links .yu-karaoke-button { display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; min-height:44px; margin-top:6px; padding:5px 6px; border:1.5px solid transparent; border-radius:999px; color:#fff; font-size:.86rem; font-weight:700; line-height:1.4; text-align:center; text-decoration:none; overflow-wrap:anywhere; }
   .yu-karaoke-links .yu-music-youtube { background:#db2429; }
   .yu-karaoke-links .yu-music-karaoke { background:transparent; color:#c52626; border-color:#e52329; }
-  .yu-karaoke-links .yu-music-spotify { background:#00873a; }
   .yu-karaoke-links .yu-music-youtube:hover,.yu-karaoke-links .yu-music-youtube:active { background:#b91c20; }
   .yu-karaoke-links .yu-music-karaoke:hover,.yu-karaoke-links .yu-music-karaoke:active { background:#f9e5d9; }
-  .yu-karaoke-links .yu-music-spotify:hover,.yu-karaoke-links .yu-music-spotify:active { background:#006c2f; }
   .yu-karaoke-links .yu-music-note { display:block; margin-top:6px; color:#5b5b55; font-size:.75rem; line-height:1.45; overflow-wrap:anywhere; }
 </style>
 </head>
@@ -1000,12 +998,12 @@
         var marker = document.createElement('i'); marker.className = 'yu-expand-mark'; marker.setAttribute('aria-hidden','true'); summary.appendChild(marker); practice.appendChild(summary);
         var body = document.createElement('div'); body.className = 'yu-music-body';
         var intro = document.createElement('p'); intro.textContent = lang === 'en' ? 'Enjoy listening and singing at home.' : 'おうちで聴いて、歌って楽しみましょう。'; body.appendChild(intro);
-        var musicLinks = [{"kind":"youtube","url":"https://www.youtube.com/channel/UCYbKJ0GiqAZ_25lI-j1uvSA","ja":"▶ 昭和歌謡を聴く","en":"▶ Showa songs"},{"kind":"karaoke","url":"https://www.youtube.com/channel/UCn3gEJcJM5lc9cIJWy2Hb9w","ja":"🎤 カラオケ練習","en":"🎤 Karaoke practice"},{"kind":"spotify","url":"https://open.spotify.com/playlist/1teCHrWLy2K2bGq3CZHkAk","ja":"♫ Spotifyで聴く","en":"♫ Spotify"}];
+        var musicLinks = [{"kind":"youtube","url":"https://www.youtube.com/channel/UCYbKJ0GiqAZ_25lI-j1uvSA","ja":"▶ 昭和歌謡を聴く","en":"▶ Showa songs"},{"kind":"karaoke","url":"https://www.youtube.com/channel/UCn3gEJcJM5lc9cIJWy2Hb9w","ja":"🎤 カラオケ練習","en":"🎤 Karaoke practice"}];
         musicLinks.forEach(function (item) {
           var a = document.createElement('a'); a.className = 'yu-karaoke-button yu-music-' + item.kind; a.href = item.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
           a.textContent = lang === 'en' ? item.en : item.ja; body.appendChild(a);
         });
-        var hint = document.createElement('small'); hint.className = 'yu-music-note'; hint.textContent = lang === 'en' ? 'Free options. Ads may appear. Spotify may require an account.' : '無料で利用可。広告が入る場合があります。Spotifyは登録が必要な場合があります。'; body.appendChild(hint);
+        var hint = document.createElement('small'); hint.className = 'yu-music-note'; hint.textContent = lang === 'en' ? 'Free to watch. Ads may appear.' : '無料で楽しめます。広告が入る場合があります。'; body.appendChild(hint);
         practice.appendChild(body); d.appendChild(practice);
       }
       g.appendChild(d);
