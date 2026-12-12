@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="本町行政区">
-<meta name="build" content="20261122a">
+<meta name="build" content="20261212a">
 <script>
 /* 古いページが残っていたら、自動で最新に読み込み直す(開いた時と、アプリに戻った時) */
 (function () {
@@ -295,6 +295,13 @@
   .tap-hint { text-align:center; font-size:1.05rem; font-weight:bold; color:#c0170f; background:#fff; margin:0; padding:10px 8px 6px; border-top:3px solid var(--yellow); }
   .tap-hint span { display:inline-block; animation:tapbounce 1.4s ease-in-out infinite; }
   @keyframes tapbounce { 50% { transform:translateY(4px); } }
+
+  .yu-karaoke-links { margin-top:10px; padding-top:8px; border-top:1px solid #d9d5b3; min-width:0; }
+  .yu-karaoke-links p { margin:0 0 6px; color:#2f5d50; font-size:.9rem; font-weight:700; line-height:1.5; overflow-wrap:anywhere; }
+  .yu-karaoke-links .yu-karaoke-button { display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; min-height:48px; padding:8px 6px; background:#2f5d50; color:#fff; font-size:.95rem; font-weight:700; line-height:1.45; text-align:center; text-decoration:none; border-radius:9px; overflow-wrap:anywhere; }
+  .yu-karaoke-links .yu-karaoke-button:hover, .yu-karaoke-links .yu-karaoke-button:active { background:#234539; }
+  .yu-karaoke-links .yu-karaoke-button:focus-visible { outline:3px solid #b98416; outline-offset:2px; }
+  .yu-karaoke-links small { display:block; margin-top:6px; font-size:.8rem; line-height:1.5; color:#5b5b55; overflow-wrap:anywhere; }
 </style>
 </head>
 <body>
@@ -963,6 +970,13 @@
       [c.where, (lang === 'en' && c.descEn) ? c.descEn : c.desc].forEach(function (t) {
         if (!t) return; var sp = document.createElement('span'); sp.textContent = t; d.appendChild(sp);
       });
+      if (c.name === 'ユー楽団') {
+        var practice = document.createElement('div'); practice.className = 'yu-karaoke-links';
+        var lead = document.createElement('p'); lead.textContent = lang === 'en' ? 'Practice your favorite nostalgic songs at home.' : 'おうちで昭和歌謡の練習を'; practice.appendChild(lead);
+        var a = document.createElement('a'); a.className = 'yu-karaoke-button'; a.href = 'https://www.youtube.com/channel/UCn3gEJcJM5lc9cIJWy2Hb9w'; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = lang === 'en' ? 'Sing nostalgic karaoke songs' : '昭和歌謡のカラオケを歌う'; practice.appendChild(a);
+        var hint = document.createElement('small'); hint.textContent = lang === 'en' ? 'YouTube · Find songs by singer or year. For home practice; ads may appear.' : 'YouTubeで歌手別・年代別に探せます。ご自宅での練習用（広告が入る場合があります）。'; practice.appendChild(hint);
+        d.appendChild(practice);
+      }
       g.appendChild(d);
     });
     document.getElementById('circles').hidden = !data.circles.length;
