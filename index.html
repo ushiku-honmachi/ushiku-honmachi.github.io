@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="本町行政区">
-<meta name="build" content="20261212c">
+<meta name="build" content="20261212d">
 <script>
 /* 古いページが残っていたら、自動で最新に読み込み直す(開いた時と、アプリに戻った時) */
 (function () {
@@ -29,7 +29,12 @@
         .then(function (r) { return r.text(); })
         .then(function (t) {
           var m = t.match(/<meta name="build" content="([^"]+)"/);
-          if (m && m[1] !== me) location.replace(location.pathname + '?v=' + m[1]);
+          if (m && m[1] !== me) {
+            var u = new URL(location.href);
+            if (u.searchParams.get('v') === m[1]) return;
+            u.searchParams.set('v', m[1]);
+            location.replace(u.href);
+          }
         }).catch(function () {});
     } catch (e) {}
   }
@@ -189,6 +194,8 @@
   header { position: relative; }
   .lang-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.7); border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; font-family: inherit; cursor: pointer; }
   .lang-btn:hover { background: rgba(255,255,255,0.28); }
+  .refresh-btn { right:auto; left:10px; min-height:36px; padding:6px 11px; }
+  .refresh-btn:focus-visible { outline:2px solid #fff; outline-offset:3px; }
   .jaonly { color: var(--text-dim); font-size: 0.85rem; }
   .list .date small { display: block; font-weight: normal; color: var(--text-dim); font-size: 0.9rem; line-height: 1.4; }
   .list .place { display: block; margin-top: 2px; color: var(--text-dim); font-size: 0.95rem; }
@@ -320,6 +327,7 @@
 <body>
 
 <header>
+  <button class="lang-btn refresh-btn" id="refresh-btn" type="button" aria-label="最新版を読み込む">⟳ 更新</button>
   <button class="lang-btn" id="lang-btn" type="button">English</button>
   <div class="area" data-i="area">茨城県 牛久市</div>
   <h1 data-i="h1">本町行政区 ホームページ</h1>
@@ -1023,6 +1031,8 @@
     var els = document.querySelectorAll('[data-i]');
     for (var i = 0; i < els.length; i++) els[i].innerHTML = tx(T[els[i].getAttribute('data-i')]);
     document.getElementById('lang-btn').textContent = lang === 'en' ? '日本語' : 'English';
+    document.getElementById('refresh-btn').textContent = lang === 'en' ? '⟳ Refresh' : '⟳ 更新';
+    document.getElementById('refresh-btn').setAttribute('aria-label', lang === 'en' ? 'Load latest page' : '最新版を読み込む');
     var nl = document.getElementById('news-list'), el = document.getElementById('events-list');
     if (data.newsErr) nl.innerHTML = '<li class="empty"></li>', nl.firstChild.textContent = tx(X.newsFail);
     else if (data.news) renderList(nl, (data.pNews || []).concat(data.news), tx(X.noNews), LIMIT, document.getElementById('news-more'), false);
@@ -1146,6 +1156,11 @@
   });
   window.addEventListener('popstate', function () { showTab(location.hash.slice(1), false); });
   showTab(location.hash.slice(1), false);
+  document.getElementById('refresh-btn').addEventListener('click', function () {
+    var u = new URL(location.href);
+    u.searchParams.set('_refresh', String(Date.now()));
+    location.replace(u.href);
+  });
 })();
 </script>
 <script>
