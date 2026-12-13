@@ -29,6 +29,8 @@ summary{cursor:pointer;font-weight:700;padding:5px 0}
 @media(max-width:500px){.board{grid-template-columns:repeat(10,minmax(0,1fr))}}
 .actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 #save-warning{color:var(--gold)}
+#audio-toggle{display:block;margin:4px auto 0;border-color:transparent;background:transparent;color:var(--muted);font-size:.9rem}
+#audio-toggle[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -43,6 +45,7 @@ summary{cursor:pointer;font-weight:700;padding:5px 0}
   <output id="current" class="number" aria-live="polite">—</output>
   <p id="status">1〜75番の中から抽選します</p>
   <button id="next" type="button">番号を引く</button>
+  <button id="audio-toggle" type="button" aria-pressed="true" hidden>読み上げ音声　オン</button>
 </section>
 <div class="actions">
   <strong id="progress">抽選済み 0 / 75</strong>
@@ -71,6 +74,28 @@ const historyList = document.querySelector('#history');
 const board = document.querySelector('#board');
 const warning = document.querySelector('#save-warning');
 const fullscreen = document.querySelector('#fullscreen');
+const audioToggle = document.querySelector('#audio-toggle');
+const speech = window.speechSynthesis;
+let announceNumbers = Boolean(speech && typeof window.SpeechSynthesisUtterance === 'function');
+
+if (announceNumbers) {
+  audioToggle.hidden = false;
+  audioToggle.addEventListener('click', () => {
+    announceNumbers = !announceNumbers;
+    audioToggle.setAttribute('aria-pressed', String(announceNumbers));
+    audioToggle.textContent = announceNumbers ? '読み上げ音声　オン' : '読み上げ音声　オフ';
+    if (!announceNumbers) speech.cancel();
+  });
+}
+
+function announce(number) {
+  if (!announceNumbers) return;
+  const message = new SpeechSynthesisUtterance(number + '番');
+  message.lang = 'ja-JP';
+  message.rate = 0.9;
+  speech.cancel();
+  speech.speak(message);
+}
 
 function restore() {
   try {
@@ -120,13 +145,16 @@ function render() {
 next.addEventListener('click', () => {
   const remaining = allNumbers.filter(number => !drawn.includes(number));
   if (!remaining.length) return;
-  drawn.push(remaining[Math.floor(Math.random() * remaining.length)]);
+  const number = remaining[Math.floor(Math.random() * remaining.length)];
+  drawn.push(number);
   save();
   render();
+  announce(number);
 });
 
 reset.addEventListener('click', () => {
   if (!drawn.length || !confirm('今回の抽選履歴を消して、最初から始めますか？')) return;
+  speech?.cancel();
   drawn = [];
   save();
   render();
