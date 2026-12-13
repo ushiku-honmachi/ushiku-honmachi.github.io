@@ -28,6 +28,8 @@ summary{cursor:pointer;font-weight:700;padding:5px 0}
 .board li.called,.numbers li.latest{background:var(--gold);color:#102841;font-weight:800}
 @media(max-width:500px){.board{grid-template-columns:repeat(10,minmax(0,1fr))}}
 .actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#undo-reset{width:100%;margin-top:14px;padding:12px 8px;border:2px solid var(--gold);color:var(--gold);font-size:1.1rem}
+#undo-reset small{display:block;font-weight:400;color:var(--text)}
 #save-warning{color:var(--gold)}
 #audio-toggle{display:block;margin:4px auto 0;border-color:transparent;background:transparent;color:var(--muted);font-size:.9rem}
 #audio-toggle[hidden]{display:none}
@@ -78,6 +80,7 @@ summary{cursor:pointer;font-weight:700;padding:5px 0}
   <strong id="progress">抽選済み 0 / 75</strong>
   <button id="reset" type="button">最初から</button>
 </div>
+<button type="button" id="undo-reset" hidden>前の抽選に戻す<small id="previous-info"></small></button>
 <p id="save-warning" role="status" hidden>このブラウザでは抽選履歴を保存できません。ページを閉じると履歴が消えます。</p>
 <details open>
   <summary>出た順番</summary>
@@ -99,6 +102,8 @@ let drawTimer = 0;
 const current = document.querySelector('#current');
 const status = document.querySelector('#status');
 const next = document.querySelector('#next');
+const undoReset = document.querySelector('#undo-reset');
+const previousInfo = document.querySelector('#previous-info');
 const reset = document.querySelector('#reset');
 const progress = document.querySelector('#progress');
 const historyList = document.querySelector('#history');
@@ -139,22 +144,28 @@ function announce(number, replay = false) {
   });
 }
 
+function validHistory(numbers) {
+  return Array.isArray(numbers) && numbers.every(number => allNumbers.includes(number)) &&
+    new Set(numbers).size === numbers.length;
+}
+
 function restore() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (Array.isArray(saved) && saved.every(number => allNumbers.includes(number)) &&
-        new Set(saved).size === saved.length) return saved;
+    // Earlier releases stored the current draw as a single array.
+    if (validHistory(saved)) return { drawn: saved, previous: [] };
+    if (saved && validHistory(saved.drawn) && validHistory(saved.previous)) return saved;
   } catch {
     warning.hidden = false;
   }
-  return [];
+  return { drawn: [], previous: [] };
 }
 
-let drawn = restore();
+let { drawn, previous } = restore();
 
 function save() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify(drawn));
+    localStorage.setItem(storageKey, JSON.stringify({ drawn, previous }));
   } catch {
     warning.hidden = false;
   }
@@ -170,6 +181,11 @@ function render() {
   progress.textContent = '抽選済み ' + drawn.length + ' / ' + maxNumber;
   next.disabled = complete || Boolean(drawTimer);
   reset.disabled = drawn.length === 0 || Boolean(drawTimer);
+  undoReset.hidden = !previous.length;
+  undoReset.disabled = Boolean(drawTimer);
+  previousInfo.textContent = previous.length
+    ? previous.length + '個 抽選済み　最後は' + previous.at(-1) + '番'
+    : '';
   historyList.replaceChildren(...drawn.map(number => {
     const item = document.createElement('li');
     item.textContent = number;
@@ -207,11 +223,15 @@ next.addEventListener('click', () => {
   status.textContent = '抽選中…';
   next.disabled = true;
   reset.disabled = true;
+  undoReset.disabled = true;
   drawTimer = window.setTimeout(() => revealNumber(number), 1600);
 });
 
 reset.addEventListener('click', () => {
-  if (!drawn.length || !confirm('今回の抽選履歴を消して、最初から始めますか？')) return;
+  if (drawTimer || !drawn.length) return;
+  const notice = previous.length ? '前回の記録は、今回の記録に置き換わります。' : '';
+  if (!confirm('今の抽選を保存して、最初から始めますか？' + notice)) return;
+  previous = drawn;
   audio.pause();
   drawPanel.classList.remove('reveal');
   drawn = [];
@@ -220,13 +240,25 @@ reset.addEventListener('click', () => {
   next.focus();
 });
 
+undoReset.addEventListener('click', () => {
+  if (drawTimer || !previous.length) return;
+  if (drawn.length && !confirm('前の抽選（最後は' + previous.at(-1) + '番）に戻しますか？ 今の抽選も保存されます。')) return;
+  audio.pause();
+  drawPanel.classList.remove('reveal');
+  [drawn, previous] = [previous, drawn];
+  save();
+  render();
+  status.textContent = '前の抽選に戻しました。' + (drawn.length === maxNumber ? '全75個の番号が出ました' : '続きから引けます');
+  if (!next.disabled) next.focus();
+});
+
 window.addEventListener('storage', event => {
   if (event.key !== storageKey && event.key !== null) return;
   window.clearTimeout(drawTimer);
   audio.pause();
   drawTimer = 0;
   drawPanel.classList.remove('mixing', 'reveal');
-  drawn = restore();
+  ({ drawn, previous } = restore());
   render();
 });
 
