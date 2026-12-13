@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ビンゴ抽選｜本町行政区</title>
+<style>
+:root{color-scheme:dark;--bg:#102841;--card:#183953;--line:#456680;--text:#fff7e5;--muted:#d0e0e9;--gold:#ffdd79}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:20px clamp(14px,4vw,32px) 36px}
+header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+a{color:var(--muted);text-underline-offset:.2em}
+h1{font-size:clamp(24px,5vw,38px);margin:.2em 0}
+button{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:12px;min-height:44px;padding:8px 14px}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+.draw{text-align:center;background:radial-gradient(ellipse at 50% 30%,#285875,var(--card) 70%);border:1px solid var(--line);border-radius:24px;padding:16px 14px;margin:14px 0 12px}
+.number{margin:0;color:var(--gold);font-weight:850;line-height:1.05;font-size:clamp(96px,23vw,168px);font-variant-numeric:tabular-nums}
+.draw p{margin:6px 0;color:var(--muted)}
+#next{margin:10px 0 4px;min-height:52px;width:min(100%,340px);background:var(--gold);color:#102841;font-size:1.25rem;border:0}
+#next:disabled{opacity:.55;cursor:default}
+details{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;padding:5px 0}
+.numbers{display:flex;flex-wrap:wrap;gap:5px;padding:0;list-style:none;margin:10px 0 2px}
+.numbers li{display:grid;place-items:center;background:var(--card);border-radius:7px;min-width:32px;height:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.board{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
+.board li{min-width:0;color:var(--muted);font-size:.88rem;font-weight:400}
+.board li.called,.numbers li.latest{background:var(--gold);color:#102841;font-weight:800}
+@media(max-width:500px){.board{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#save-warning{color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a href="./#events">← 行事予定に戻る</a>
+  <button id="fullscreen" type="button" hidden>全画面</button>
+</header>
+<h1>ビンゴ抽選</h1>
+<section class="draw" aria-label="抽選">
+  <p>今回の番号</p>
+  <output id="current" class="number" aria-live="polite">—</output>
+  <p id="status">1〜75番の中から抽選します</p>
+  <button id="next" type="button">番号を引く</button>
+</section>
+<div class="actions">
+  <strong id="progress">抽選済み 0 / 75</strong>
+  <button id="reset" type="button">最初から</button>
+</div>
+<p id="save-warning" role="status" hidden>このブラウザでは抽選履歴を保存できません。ページを閉じると履歴が消えます。</p>
+<details open>
+  <summary>出た順番</summary>
+  <ol class="numbers" id="history"></ol>
+</details>
+<details>
+  <summary>番号一覧</summary>
+  <ul class="numbers board" id="board"></ul>
+</details>
+</main>
+<script>
+const maxNumber = 75;
+const storageKey = 'honmachi-bingo-draw-v1';
+const allNumbers = Array.from({length: maxNumber}, (_, index) => index + 1);
+const current = document.querySelector('#current');
+const status = document.querySelector('#status');
+const next = document.querySelector('#next');
+const reset = document.querySelector('#reset');
+const progress = document.querySelector('#progress');
+const historyList = document.querySelector('#history');
+const board = document.querySelector('#board');
+const warning = document.querySelector('#save-warning');
+const fullscreen = document.querySelector('#fullscreen');
+
+function restore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved) && saved.every(number => allNumbers.includes(number)) &&
+        new Set(saved).size === saved.length) return saved;
+  } catch {
+    warning.hidden = false;
+  }
+  return [];
+}
+
+let drawn = restore();
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(drawn));
+  } catch {
+    warning.hidden = false;
+  }
+}
+
+function render() {
+  const latest = drawn.at(-1);
+  const complete = drawn.length === maxNumber;
+  current.textContent = latest ?? '—';
+  status.textContent = complete ? '全75個の番号が出ました' : '1〜75番の中から抽選します';
+  progress.textContent = '抽選済み ' + drawn.length + ' / ' + maxNumber;
+  next.disabled = complete;
+  reset.disabled = drawn.length === 0;
+  historyList.replaceChildren(...drawn.map(number => {
+    const item = document.createElement('li');
+    item.textContent = number;
+    if (number === latest) item.className = 'latest';
+    return item;
+  }));
+  board.replaceChildren(...allNumbers.map(number => {
+    const item = document.createElement('li');
+    const called = drawn.includes(number);
+    item.textContent = number;
+    item.setAttribute('aria-label', number + '番 ' + (called ? '抽選済み' : '未抽選'));
+    if (called) item.className = 'called';
+    return item;
+  }));
+}
+
+next.addEventListener('click', () => {
+  const remaining = allNumbers.filter(number => !drawn.includes(number));
+  if (!remaining.length) return;
+  drawn.push(remaining[Math.floor(Math.random() * remaining.length)]);
+  save();
+  render();
+});
+
+reset.addEventListener('click', () => {
+  if (!drawn.length || !confirm('今回の抽選履歴を消して、最初から始めますか？')) return;
+  drawn = [];
+  save();
+  render();
+  next.focus();
+});
+
+window.addEventListener('storage', event => {
+  if (event.key !== storageKey && event.key !== null) return;
+  drawn = restore();
+  render();
+});
+
+if (document.fullscreenEnabled) {
+  fullscreen.hidden = false;
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      fullscreen.hidden = true;
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    fullscreen.textContent = document.fullscreenElement ? '全画面を終了' : '全画面';
+  });
+}
+
+render();
+</script>
+</body>
+</html>
