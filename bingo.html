@@ -31,6 +31,21 @@ summary{cursor:pointer;font-weight:700;padding:5px 0}
 #save-warning{color:var(--gold)}
 #audio-toggle{display:block;margin:4px auto 0;border-color:transparent;background:transparent;color:var(--muted);font-size:.9rem}
 #audio-toggle[hidden]{display:none}
+
+.stage{--cage:min(29vw,118px);--ball:min(30vw,136px);display:flex;align-items:center;justify-content:center;gap:clamp(30px,9vw,76px);padding:16px 0 34px;min-height:168px}
+.machine{width:var(--cage);height:var(--cage);position:relative;isolation:isolate}
+.machine::before{content:"";position:absolute;left:14%;right:14%;top:75%;height:44%;border:6px solid #9db7c7;border-top:0;border-radius:0 0 16px 16px;z-index:-1}
+.machine::after{content:"";position:absolute;left:90%;top:85%;width:37%;height:8%;background:#b2ccdc;transform:rotate(17deg);border-radius:8px;z-index:-1}
+.cage{position:absolute;inset:0;border:5px solid #b7d4e4;border-radius:50%;background:radial-gradient(circle at 38% 32%,#326583,#122d49 75%);box-shadow:0 6px 14px #09192788,inset 0 0 0 3px #4b6c87}
+.cage b{position:absolute;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fffadc,var(--bead) 45%,#3e354d);box-shadow:1px 3px 7px #0e2339}
+.cage::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 15%,#b9daed88 16% 18%,transparent 19% 22%);border:1px solid #cce6f6}
+.number{display:grid;place-items:center;width:var(--ball);height:var(--ball);flex:none;border-radius:50%;background:radial-gradient(circle at 33% 22%,#fff8d0,#ffdb72 56%,#ce9339);box-shadow:inset -5px -8px 16px #86571455,0 8px 19px #08192caa;color:#172b40;font-size:clamp(42px,14vw,76px)}
+.draw.mixing .cage{animation:mix-balls .48s linear infinite}
+.draw.mixing .number{visibility:hidden}
+.draw.reveal .number{animation:roll-ball .58s cubic-bezier(.18,.77,.38,1) both}
+@keyframes mix-balls{to{transform:rotate(360deg)}}
+@keyframes roll-ball{from{transform:translate(-62%,-17%) rotate(-95deg) scale(.44);opacity:0}38%{opacity:1}76%{transform:translate(6%,7%) rotate(9deg) scale(1.04)}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.draw.mixing .cage,.draw.reveal .number{animation:none}}
 </style>
 </head>
 <body>
@@ -42,7 +57,17 @@ summary{cursor:pointer;font-weight:700;padding:5px 0}
 <h1>ビンゴ抽選</h1>
 <section class="draw" aria-label="抽選">
   <p>今回の番号</p>
-  <output id="current" class="number" aria-live="polite">—</output>
+  <div class="stage">
+    <div class="machine" aria-hidden="true"><div class="cage">
+      <b style="left:20%;top:21%;--bead:#ffa446"></b>
+      <b style="left:54%;top:15%;--bead:#ff777e"></b>
+      <b style="left:62%;top:50%;--bead:#ffcf5f"></b>
+      <b style="left:32%;top:45%;--bead:#4cdbcd"></b>
+      <b style="left:16%;top:63%;--bead:#72aaff"></b>
+      <b style="left:45%;top:66%;--bead:#e495f3"></b>
+    </div></div>
+    <output id="current" class="number" aria-live="polite">—</output>
+  </div>
   <p id="status">1〜75番の中から抽選します</p>
   <button id="next" type="button">番号を引く</button>
   <button id="audio-toggle" type="button" aria-pressed="true" hidden>読み上げ音声　オン</button>
@@ -65,6 +90,9 @@ summary{cursor:pointer;font-weight:700;padding:5px 0}
 const maxNumber = 75;
 const storageKey = 'honmachi-bingo-draw-v1';
 const allNumbers = Array.from({length: maxNumber}, (_, index) => index + 1);
+const drawPanel = document.querySelector('.draw');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let drawTimer = 0;
 const current = document.querySelector('#current');
 const status = document.querySelector('#status');
 const next = document.querySelector('#next');
@@ -124,8 +152,8 @@ function render() {
   current.textContent = latest ?? '—';
   status.textContent = complete ? '全75個の番号が出ました' : '1〜75番の中から抽選します';
   progress.textContent = '抽選済み ' + drawn.length + ' / ' + maxNumber;
-  next.disabled = complete;
-  reset.disabled = drawn.length === 0;
+  next.disabled = complete || Boolean(drawTimer);
+  reset.disabled = drawn.length === 0 || Boolean(drawTimer);
   historyList.replaceChildren(...drawn.map(number => {
     const item = document.createElement('li');
     item.textContent = number;
@@ -142,19 +170,38 @@ function render() {
   }));
 }
 
-next.addEventListener('click', () => {
-  const remaining = allNumbers.filter(number => !drawn.includes(number));
-  if (!remaining.length) return;
-  const number = remaining[Math.floor(Math.random() * remaining.length)];
+function revealNumber(number) {
+  drawTimer = 0;
+  drawPanel.classList.remove('mixing');
+  drawPanel.classList.add('reveal');
   drawn.push(number);
   save();
   render();
   announce(number);
+}
+
+next.addEventListener('click', () => {
+  if (drawTimer) return;
+  const remaining = allNumbers.filter(number => !drawn.includes(number));
+  if (!remaining.length) return;
+  const number = remaining[Math.floor(Math.random() * remaining.length)];
+  drawPanel.classList.remove('reveal');
+  if (reducedMotion.matches) {
+    revealNumber(number);
+    return;
+  }
+  if (announceNumbers) speech.resume();
+  drawPanel.classList.add('mixing');
+  status.textContent = '抽選中…';
+  next.disabled = true;
+  reset.disabled = true;
+  drawTimer = window.setTimeout(() => revealNumber(number), 1600);
 });
 
 reset.addEventListener('click', () => {
   if (!drawn.length || !confirm('今回の抽選履歴を消して、最初から始めますか？')) return;
   speech?.cancel();
+  drawPanel.classList.remove('reveal');
   drawn = [];
   save();
   render();
@@ -163,6 +210,9 @@ reset.addEventListener('click', () => {
 
 window.addEventListener('storage', event => {
   if (event.key !== storageKey && event.key !== null) return;
+  window.clearTimeout(drawTimer);
+  drawTimer = 0;
+  drawPanel.classList.remove('mixing', 'reveal');
   drawn = restore();
   render();
 });
