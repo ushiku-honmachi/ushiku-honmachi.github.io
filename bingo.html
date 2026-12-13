@@ -46,38 +46,30 @@ summary{cursor:pointer;font-weight:700;padding:5px 0}
 @keyframes mix-balls{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.draw.mixing .cage{animation:none}}
 h1 span{display:block;color:#a7eac8;font-size:.65em;letter-spacing:.1em}
-.stage{--ball:clamp(104px,34vw,162px);gap:clamp(32px,10vw,78px);padding:6px 0 20px}
-.kappa{position:relative;width:var(--ball);flex:none;padding-top:calc(var(--ball)*.79);perspective:600px}
-.face{display:block;width:100%;aspect-ratio:1;position:relative;filter:drop-shadow(0 5px 4px #08192c66);transform:rotate(9deg) rotateX(-18deg);transform-origin:50% 76%}
-.kappa .number{position:absolute;top:0;left:-7%;width:114%;height:51%;border-radius:50%;border:4px solid #fff7cc;background:radial-gradient(ellipse,#fffce3 48%,#ffe17b 67%,#c89325 72%);box-shadow:0 5px 0 #9a641f,0 8px 12px #061f3d70,inset 0 0 0 3px #e9b343;font-size:calc(var(--ball)*.53);letter-spacing:-.045em;padding-right:.045em}
-.draw.mixing .number{visibility:visible;transform:translateY(46%) scale(.65,.2);color:transparent}
+.stage{--ball:clamp(140px,44vw,240px);--cage:min(25vw,118px);gap:clamp(14px,6vw,55px);padding:4px 0 12px}
+.kappa{position:relative;width:var(--ball);flex:none}
+.swimmer{display:block;width:100%;overflow:visible}
+.head{transform-origin:33px 58px;transform:rotate(15deg)}
+.kappa .number{position:absolute;left:12%;top:0;width:86%;height:46%;border-radius:50%;border:4px solid #e8f4ff;background:radial-gradient(ellipse,#fffde4 44%,#ffdf72 68%,#d49123);box-shadow:0 4px 0 #619cc6;font-size:calc(var(--ball)*.43);letter-spacing:-.04em}
+.mixing .number,.waiting .number{visibility:hidden}
+.mixing .head,.waiting .head{transform:none}
+.mixing .dish,.waiting .dish{opacity:1}
+.dish{opacity:0}
+.arm{transform-origin:31px 65px}
+.foot{transform-origin:19px 68px}
 @media(prefers-reduced-motion:no-preference){
-  .mixing .face{animation:dance .32s ease-in-out infinite alternate}
-  .mixing .number{animation:plate-dance .32s ease-in-out infinite alternate}
-  .reveal .face{animation:bow .55s ease-out both}
-  .draw.reveal .number{animation:plate-show .47s ease-out both}
+  .mixing .swimmer{animation:hop .4s ease-in-out infinite}
+  .mixing .arm,.mixing .foot{animation:wave .2s ease-in-out infinite alternate}
+  .mixing .other{animation-direction:alternate-reverse}
+  .reveal .head{animation:bow .55s ease-out both}
+  .reveal .dish{animation:tip .35s both}
+  .reveal .number{animation:show-number .45s ease-out both}
 }
-@keyframes dance{
-  0%{transform:translate(-9%,-8%) rotate(-16deg)}
-  45%{transform:translate(-2%,4%) rotate(-3deg)}
-  55%{transform:translate(2%,1%) rotate(4deg)}
-  100%{transform:translate(9%,-8%) rotate(16deg)}
-}
-@keyframes plate-dance{
-  0%{transform:translate(-19%,37%) rotate(-16deg) scale(.65,.19)}
-  50%{transform:translate(0,48%) scale(.65,.19)}
-  100%{transform:translate(19%,37%) rotate(16deg) scale(.65,.19)}
-}
-@keyframes bow{
-  from{transform:translate(-9%,-8%) rotate(-16deg)}
-  55%{transform:translateY(8%) rotate(13deg) rotateX(-38deg)}
-  to{transform:rotate(9deg) rotateX(-18deg)}
-}
-@keyframes plate-show{
-  from{transform:translate(-19%,37%) rotate(-16deg) scale(.65,.19);color:transparent}
-  70%{transform:translateY(-5%) scale(1.04)}
-  to{transform:none}
-}
+@keyframes hop{0%,100%{transform:translateY(4%) rotate(-5deg)}50%{transform:translateY(-6%) rotate(6deg)}}
+@keyframes wave{from{transform:rotate(-38deg)}to{transform:rotate(32deg)}}
+@keyframes bow{from{transform:rotate(0)}60%{transform:rotate(32deg)}to{transform:rotate(15deg)}}
+@keyframes tip{from{opacity:1}to{opacity:0}}
+@keyframes show-number{from{transform:translateY(47%) scale(.36,.12);opacity:0}35%{opacity:1}to{transform:none}}
 </style>
 </head>
 <body>
@@ -99,11 +91,22 @@ h1 span{display:block;color:#a7eac8;font-size:.65em;letter-spacing:.1em}
       <b style="left:45%;top:66%;--bead:#e495f3"></b>
     </div></div>
     <div class="kappa">
-      <svg class="face" aria-hidden="true" viewBox="-30 -37 60 60">
-        <ellipse cy="23" rx="17" ry="10" fill="#52b66a"/>
-        <circle cy="-8" r="26" fill="#7fd083"/><circle cx="-9" cy="-8" r="6" fill="#fff"/><circle cx="9" cy="-8" r="6" fill="#fff"/><circle cx="-9" cy="-8" r="2.5" fill="#222"/><circle cx="9" cy="-8" r="2.5" fill="#222"/><ellipse cx="-17" cy="1" rx="4" ry="2.4" fill="#ffab91"/>
-        <ellipse cx="17" cy="1" rx="4" ry="2.4" fill="#ffab91"/>
-        <path d="M-12 4 Q0 -2 12 4 Q0 20 -12 4Z" fill="#ffd45a"/>
+      <svg class="swimmer" viewBox="0 0 64 92" aria-hidden="true">
+        <ellipse cx="30" cy="87" rx="21" ry="3" fill="#102841" opacity=".55"/>
+        <ellipse class="foot other" cx="7" cy="61" rx="8" ry="4" fill="#3c9d4e"/>
+        <path class="arm other" d="M32 65L52 64" stroke="#3c9d4e" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="19" cy="66" rx="16" ry="14" fill="#7a5a2e"/>
+        <ellipse cx="27" cy="66" rx="17" ry="14" fill="#4fb85f"/>
+        <ellipse class="foot" cx="12" cy="78" rx="8" ry="4" fill="#3c9d4e"/>
+        <path class="arm" d="M31 65L44 72" stroke="#3c9d4e" stroke-width="4.5" stroke-linecap="round"/>
+        <g class="head">
+          <circle cx="35" cy="52" r="12" fill="#5fcf70"/>
+          <path d="M24 44Q35 24 46 44Z" fill="#2b2b2b"/>
+          <g class="dish"><ellipse cx="35" cy="40" rx="10" ry="4" fill="#e8f4ff"/><ellipse cx="35" cy="39.5" rx="8.5" ry="3" fill="#4aa8ff"/></g>
+          <circle cx="40" cy="50" r="3.6" fill="white"/>
+          <circle cx="41" cy="50" r="1.6" fill="black"/>
+          <ellipse cx="46" cy="56" rx="7" ry="3.5" fill="#f5c542"/>
+        </g>
       </svg>
       <output id="current" class="number" aria-live="polite">—</output>
 
@@ -212,6 +215,7 @@ function save() {
 
 function render() {
   const latest = drawn.at(-1);
+  drawPanel.classList.toggle('waiting', !latest);
   const complete = drawn.length === maxNumber;
   repeatCall.hidden = !announceNumbers || !latest;
   repeatCall.disabled = false;
