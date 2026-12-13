@@ -632,8 +632,9 @@
     return lines(text).map(function (l) {
       var p = l.split('|').map(function (x) { return x.trim(); });
       if (p.length === 1) return { date: '', text: p[0], en: '', until: '' };
+      var schedule = p.length >= 3 && /^(開催日|締切|休館期間):\d{4}-\d{2}-\d{2}([,〜]\d{4}-\d{2}-\d{2})*$/.test(p[p.length-1]) ? p.pop().split(':') : null;
       var dm = p[0].split(/[~〜～]/);
-      return { date: dm[0].trim(), until: (dm[1] || '').trim(), text: p[1], en: p.slice(2).join(' | ') };
+      return { date: dm[0].trim(), schedule: schedule, until: (dm[1] || '').trim(), text: p[1], en: p.slice(2).join(' | ') };
     });
   }
   function addLinkedText(el, text) {
@@ -750,7 +751,24 @@
       if (it.date) {
         var d = document.createElement('span');
         d.className = 'date';
-        d.textContent = fmtDate(it.date);
+        if (listEl.id === 'news-list') {
+          var labels = {'開催日':'Event date', '締切':'Deadline', '休館期間':'Closed', '掲載日':'Posted'};
+          var kind = it.schedule ? it.schedule[0] : '掲載日';
+          var dates = it.schedule ? it.schedule[1] : it.date;
+          var label = document.createElement('small');
+          label.textContent = lang === 'en' ? labels[kind] : kind;
+          d.appendChild(label);
+          dates.split(/[,〜]/).forEach(function (date, i) {
+            if (i) {
+              if (dates.indexOf('〜') >= 0) d.appendChild(document.createTextNode(lang === 'en' ? ' –' : '〜'));
+              d.appendChild(document.createElement('br'));
+            }
+            var time = document.createElement('time');
+            time.dateTime = date;
+            time.textContent = fmtDate(date);
+            d.appendChild(time);
+          });
+        } else d.textContent = fmtDate(it.date);
         li.appendChild(d);
       }
       var t = document.createElement('span');
