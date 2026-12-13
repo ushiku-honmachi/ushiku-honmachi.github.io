@@ -71,6 +71,7 @@ summary{cursor:pointer;font-weight:700;padding:5px 0}
   <p id="status">1〜75番の中から抽選します</p>
   <button id="next" type="button">番号を引く</button>
   <button id="audio-toggle" type="button" aria-pressed="true" hidden>読み上げ音声　オン</button>
+  <p id="audio-message" role="status" hidden>音声を再生できませんでした。</p>
 </section>
 <div class="actions">
   <strong id="progress">抽選済み 0 / 75</strong>
@@ -86,6 +87,7 @@ summary{cursor:pointer;font-weight:700;padding:5px 0}
   <ul class="numbers board" id="board"></ul>
 </details>
 </main>
+<script src="bingo-voice-ja.js?v=1"></script>
 <script>
 const maxNumber = 75;
 const storageKey = 'honmachi-bingo-draw-v1';
@@ -103,26 +105,31 @@ const board = document.querySelector('#board');
 const warning = document.querySelector('#save-warning');
 const fullscreen = document.querySelector('#fullscreen');
 const audioToggle = document.querySelector('#audio-toggle');
-const speech = window.speechSynthesis;
-let announceNumbers = Boolean(speech && typeof window.SpeechSynthesisUtterance === 'function');
+const audio = new Audio();
+const voiceAvailable = typeof bingoVoiceJa !== 'undefined';
+const audioMessage = document.querySelector('#audio-message');
+let announceNumbers = voiceAvailable;
 
-if (announceNumbers) {
-  audioToggle.hidden = false;
-  audioToggle.addEventListener('click', () => {
-    announceNumbers = !announceNumbers;
-    audioToggle.setAttribute('aria-pressed', String(announceNumbers));
-    audioToggle.textContent = announceNumbers ? '読み上げ音声　オン' : '読み上げ音声　オフ';
-    if (!announceNumbers) speech.cancel();
-  });
-}
+audioToggle.hidden = !voiceAvailable;
+audioMessage.hidden = voiceAvailable;
+
+audioToggle.addEventListener('click', () => {
+  announceNumbers = !announceNumbers;
+  audioToggle.setAttribute('aria-pressed', String(announceNumbers));
+  audioToggle.textContent = announceNumbers ? '読み上げ音声　オン' : '読み上げ音声　オフ';
+  if (!announceNumbers) {
+    audio.pause();
+    audioMessage.hidden = true;
+  }
+});
 
 function announce(number) {
   if (!announceNumbers) return;
-  const message = new SpeechSynthesisUtterance(number + '番');
-  message.lang = 'ja-JP';
-  message.rate = 0.9;
-  speech.cancel();
-  speech.speak(message);
+  audioMessage.hidden = true;
+  audio.src = 'data:audio/mpeg;base64,' + bingoVoiceJa[number];
+  audio.play().catch(error => {
+    if (announceNumbers && error.name !== 'AbortError') audioMessage.hidden = false;
+  });
 }
 
 function restore() {
@@ -177,7 +184,6 @@ function revealNumber(number) {
   drawn.push(number);
   save();
   render();
-  announce(number);
 }
 
 next.addEventListener('click', () => {
@@ -186,12 +192,8 @@ next.addEventListener('click', () => {
   if (!remaining.length) return;
   const number = remaining[Math.floor(Math.random() * remaining.length)];
   drawPanel.classList.remove('reveal');
-  if (reducedMotion.matches) {
-    revealNumber(number);
-    return;
-  }
-  if (announceNumbers) speech.resume();
-  drawPanel.classList.add('mixing');
+  announce(number);
+  if (!reducedMotion.matches) drawPanel.classList.add('mixing');
   status.textContent = '抽選中…';
   next.disabled = true;
   reset.disabled = true;
@@ -200,7 +202,7 @@ next.addEventListener('click', () => {
 
 reset.addEventListener('click', () => {
   if (!drawn.length || !confirm('今回の抽選履歴を消して、最初から始めますか？')) return;
-  speech?.cancel();
+  audio.pause();
   drawPanel.classList.remove('reveal');
   drawn = [];
   save();
@@ -211,6 +213,7 @@ reset.addEventListener('click', () => {
 window.addEventListener('storage', event => {
   if (event.key !== storageKey && event.key !== null) return;
   window.clearTimeout(drawTimer);
+  if (drawTimer) audio.pause();
   drawTimer = 0;
   drawPanel.classList.remove('mixing', 'reveal');
   drawn = restore();
