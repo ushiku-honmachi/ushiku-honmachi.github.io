@@ -34,7 +34,7 @@
 
 # ---- 12月の回覧（令和8年12月1日） ----
 2026-12-01 | 午後 | 区民会館 | 広報紙・回覧資料の配布 | Distribution of city newsletters and circulars | Community hall
-2026-12-05 | 10:00〜 | 区民会館 | 区民会館清掃（対象の班は回覧をご確認ください） | Community hall cleaning (see the circular for assigned groups) | Community hall
+2026-12-05 | 10:00〜 | 区民会館 | 区民会館清掃（1・2・3・4・5班） | Community hall cleaning (groups 1–5) | Community hall
 2026-12-12 | 10:00〜 | 区民会館 | 餅つき大会準備（区民有志による事前準備） | Preparation for the rice-cake pounding event by resident volunteers | Community hall
 2026-12-12 | 13:00〜 | 区民会館 | U楽団演奏会・シニアクラブ定例会（会員以外の方も歓迎） | U Ensemble concert and Senior Club meeting (non-members welcome) | Community hall
 2026-12-13 | 11:00〜（個別案内） | 本町区民会館駐車場 | 餅つき大会（雨天決行。月間行事表には10:00〜と記載されています） | Rice-cake pounding event (rain or shine; individual flyer says 11 AM, monthly schedule says 10 AM) | Honmachi Community Hall parking lot
@@ -42,3 +42,8 @@
 2026-12-25 | 13:00〜 | 区民会館 | 広報紙・回覧等の配布 | Distribution of newsletters and circulars | Community hall
 2026-12-26 | 12:00〜 | 区民会館 | 運営委員会・役員会 | Steering committee and officers' meeting | Community hall
 2026-12-29 | | 区民会館 | 【休館】12月29日〜1月3日 | [Closed] December 29 to January 3 | Community hall
+
+2026-12-01 | 14:00〜 | 牛久二小〜 | 社協合同 下校見守り（スマイルサポーターによる1・2年生の下校見守り） | Joint school dismissal watch | Ushiku 2nd Elementary School
+2026-12-08 | 14:00〜 | 牛久二小〜 | 社協合同 下校見守り（スマイルサポーターによる1・2年生の下校見守り） | Joint school dismissal watch | Ushiku 2nd Elementary School
+2026-12-10 | 15:00〜 | 防犯パトロール | 本町 下校見守り（区内パトロールとゴミ拾い） | Honmachi safety patrol and litter collection | Safety patrol
+2026-12-15 | 14:00〜 | 牛久二小〜 | 社協合同 下校見守り（スマイルサポーターによる1・2年生の下校見守り） | Joint school dismissal watch | Ushiku 2nd Elementary School
