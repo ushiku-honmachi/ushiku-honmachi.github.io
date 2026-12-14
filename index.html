@@ -1179,9 +1179,9 @@
         var u = it.until ? it.until.replace(/(\d{4})-(\d{1,2})-(\d{1,2})/, function (a, y, m, d) { return y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2); }) : '';
         if (!u) pin.push(it);
         else if (u >= td) act.push(it);
-        else if (u.slice(0, 7) === ym) { it.ended = true; end.push(it); }
+        // Expired notices are archived in news.txt and no longer displayed.
       });
-      data.news = pin.concat(act, end); }).catch(function () { data.newsErr = true; }).then(render);
+      data.news = pin.concat(act).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); }); }).catch(function () { data.newsErr = true; }).then(render);
   load('events.txt').then(function (t) { data.events = parseEvents(t); }).catch(function () { data.eventsErr = true; }).then(render);
   load('links.txt').then(function (text) {
     var groups = {};
