@@ -910,7 +910,7 @@
   }
   function renderPhotoNotes() {
     document.getElementById('hall-note').hidden = !!document.querySelectorAll('#hall-photos figure').length;
-    document.getElementById('events-pdf-note').hidden = !!document.querySelectorAll('#events-pdf figure').length;
+    document.getElementById('events-pdf').textContent = ''; document.getElementById('events-pdf').hidden = true; document.getElementById('events-pdf-note').hidden = false;
     document.getElementById('photos-note').hidden = !!document.querySelectorAll('#photos-body figure, #news-photos figure').length;
   }
   function renderPhotos() {
@@ -920,7 +920,7 @@
       if (p.group === '区民会館') hp.appendChild(makeFigure(p));
       else if (p.group === '行事') pb.appendChild(makeFigure(p));
       else if (p.group === '写真ニュース') nb.appendChild(makeNews(p));
-      else if (p.group === '行事予定') ep.appendChild(makeNews(p));
+      else if (p.group === '行事予定') { /* Old schedule images and PDFs are not published. */ }
       else if (p.group === 'サークル予定') cp.appendChild(makeNews(p));
       else if (p.group === 'サークル一覧') cl.appendChild(makeNews(p));
     });
