@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>本町行政区 かっぱビンゴ</title>
-<meta name="build" content="20261218-zoom">
+<meta name="build" content="20261218-zoom-next">
 <style>
 :root{color-scheme:dark;--bg:#102841;--card:#183953;--line:#456680;--text:#fff7e5;--muted:#d0e0e9;--gold:#ffdd79}
 *{box-sizing:border-box}
@@ -74,11 +74,13 @@ h1 span{display:block;color:#a7eac8;font-size:.65em;letter-spacing:.1em}
 /* お皿で番号が見えた後、会場の後方からも読める全画面表示へ */
 #number-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#ffdd79;color:#102841;overflow:hidden}
 #number-dialog::backdrop{background:#102841}
-#number-dismiss{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:radial-gradient(ellipse at 50% 35%,#fff5c2 0,#ffdd79 60%,#ecb44b 100%);color:#102841;cursor:pointer;overflow:hidden}
-#zoom-value{display:block;font-size:min(69vw,76vh);font-weight:950;line-height:.95;letter-spacing:-.055em;font-variant-numeric:tabular-nums;transform-origin:center;white-space:nowrap}
-#zoom-hint{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:clamp(12px,2.4vw,20px);line-height:1.2;color:#263a49;font-weight:700}
+#number-dismiss{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;padding:0 0 56px;border:0;border-radius:0;background:radial-gradient(ellipse at 50% 35%,#fff5c2 0,#ffdd79 60%,#ecb44b 100%);color:#102841;cursor:pointer;overflow:hidden}
+#zoom-value{display:block;font-size:min(69vw,65vh);font-weight:950;line-height:.95;letter-spacing:-.055em;font-variant-numeric:tabular-nums;transform-origin:center;white-space:nowrap}
+#zoom-hint{position:absolute;top:max(10px,env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:clamp(12px,2.4vw,20px);line-height:1.2;color:#263a49;font-weight:700}
+#zoom-next{position:absolute;z-index:1;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(85%,360px);min-height:52px;background:#102841;color:#fff7e5;border:2px solid #102841;font-size:clamp(16px,3vw,24px);box-shadow:0 4px 12px #10284135}
+#zoom-next:disabled{opacity:.68;cursor:default}
 #number-dismiss:focus-visible{outline:4px solid #102841;outline-offset:-6px}
-@supports(height:100dvh){#zoom-value{font-size:min(69vw,76dvh)}}
+@supports(height:100dvh){#zoom-value{font-size:min(69vw,65dvh)}}
 </style>
 </head>
 <body>
@@ -150,8 +152,9 @@ h1 span{display:block;color:#a7eac8;font-size:.65em;letter-spacing:.1em}
 <dialog id="number-dialog" aria-label="今回の抽選番号">
   <button type="button" id="number-dismiss" aria-label="大きな番号表示を閉じる">
     <span id="zoom-value" aria-hidden="true"></span>
-    <span id="zoom-hint">画面をタップして戻る</span>
+    <span id="zoom-hint">番号をタップして戻る</span>
   </button>
+  <button type="button" id="zoom-next">次の番号を引く</button>
 </dialog>
 <script src="bingo-drum-ja.js?v=1"></script>
 <script>
@@ -165,6 +168,7 @@ let zoomTimer = 0;
 const zoomDialog = document.querySelector('#number-dialog');
 const zoomValue = document.querySelector('#zoom-value');
 const zoomDismiss = document.querySelector('#number-dismiss');
+const zoomNext = document.querySelector('#zoom-next');
 function drawBusy(){return Boolean(drawTimer || zoomTimer || zoomDialog.open);}
 function showNumberZoom(number){
   zoomTimer = 0;
@@ -172,6 +176,8 @@ function showNumberZoom(number){
   const source = current.getBoundingClientRect();
   zoomValue.textContent = number;
   zoomDismiss.setAttribute('aria-label',number + '番。タップして戻る');
+  zoomNext.disabled = drawn.length === maxNumber;
+  zoomNext.textContent = zoomNext.disabled ? '全75個の番号が出ました' : '次の番号を引く';
   zoomDialog.showModal();
   render();
   const target = zoomValue.getBoundingClientRect();
@@ -184,6 +190,11 @@ function showNumberZoom(number){
   }
 }
 zoomDismiss.addEventListener('click',()=>zoomDialog.close());
+zoomNext.addEventListener('click',()=>{
+  if (!zoomDialog.open || drawTimer || zoomTimer || drawn.length === maxNumber) return;
+  zoomDialog.close();
+  drawNext();
+});
 zoomDialog.addEventListener('close',()=>{render();if(!next.disabled)next.focus({preventScroll:true});});
 const current = document.querySelector('#current');
 const status = document.querySelector('#status');
@@ -300,7 +311,7 @@ function revealNumber(number) {
   render();
 }
 
-next.addEventListener('click', () => {
+function drawNext() {
   if (drawBusy()) return;
   const remaining = allNumbers.filter(number => !drawn.includes(number));
   if (!remaining.length) return;
@@ -314,7 +325,8 @@ next.addEventListener('click', () => {
   reset.disabled = true;
   undoReset.disabled = true;
   drawTimer = window.setTimeout(() => revealNumber(number), 1600);
-});
+}
+next.addEventListener('click', drawNext);
 
 reset.addEventListener('click', () => {
   if (drawBusy() || !drawn.length) return;
