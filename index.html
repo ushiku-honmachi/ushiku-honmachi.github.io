@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="本町行政区">
-<meta name="build" content="20261218e">
+<meta name="build" content="20261218f">
 <script>
 /* 古いページが残っていたら、自動で最新に読み込み直す(開いた時と、アプリに戻った時) */
 (function () {
@@ -302,7 +302,14 @@
   .ushiku-tag { font-weight:bold; letter-spacing:.05em; margin-bottom:6px; color:#ffe35a; }
   #hall h2::before, #circles h2::before { background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='12' fill='%237fd083' stroke='%233f8f5a' stroke-width='1.2'/><ellipse cx='16' cy='7' rx='6' ry='2.6' fill='%23e9f7ff' stroke='%237bb6e0'/><circle cx='11' cy='16' r='3' fill='%23fff'/><circle cx='21' cy='16' r='3' fill='%23fff'/><circle cx='11' cy='16' r='1.3' fill='%23222'/><circle cx='21' cy='16' r='1.3' fill='%23222'/><ellipse cx='16' cy='23' rx='5' ry='2.6' fill='%23ffd45a'/></svg>"); }
   .circle-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-top:12px; }
-  .circle-grid[hidden] { display:none; }
+  .circle-grid[hidden], .circle[hidden] { display:none; }
+  .circle-filter { display:flex; flex-wrap:wrap; gap:7px; margin:10px 0 4px; }
+  .circle-filter button { min-height:44px; min-width:44px; padding:6px 12px; cursor:pointer; font:inherit; font-size:.95rem; font-weight:bold; color:var(--main-dark); background:#fffbe0; border:2px solid var(--border); border-radius:10px; }
+  .circle-filter button[aria-pressed="true"] { background:var(--main-dark); border-color:var(--main-dark); color:#fff; }
+  .circle-filter button:focus-visible { outline:3px solid var(--main); outline-offset:2px; }
+  .circle-summary-main { display:block; min-width:0; }
+  .circle-summary-main small { display:block; color:var(--text-dim); font-size:.82rem; line-height:1.4; margin-top:5px; }
+  #circle-result { margin-top:5px; }
   .circle { background:#fffbe0; border:2px solid var(--border); border-radius:12px; padding:10px 12px; box-shadow:0 2px 0 var(--yellow-d); }
   .circle { min-width:0; align-self:start; }
   .circle > summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; }
@@ -428,6 +435,8 @@
     <h2 data-i="h_circles">区民会館のサークル</h2>
     <div class="card pad">
       <p data-i="circles_lead">区民会館では、たくさんのサークルが、年間を通じて活動しています。新しい仲間も大歓迎です。見学・体験は、お気軽にどうぞ。</p>
+      <div id="circle-filter" class="circle-filter" role="group" aria-label="活動曜日で絞り込む"></div>
+      <p class="note" id="circle-result" aria-live="polite"></p>
       <div class="circle-grid" id="circle-grid"></div>
       <div class="news-photos" id="circles-list" style="margin-top:18px;"></div>
       <div class="news-photos" id="circles-pdf" style="margin-top:18px;"></div>
@@ -1083,6 +1092,40 @@
   document.getElementById('cal-next').addEventListener('click', function () { calM++; if (calM > 11) { calM = 0; calY++; } calSel = null; renderCal(); });
 
 
+  var circleDay = 'all';
+  var circleDayOptions = [
+    ['all','すべて','All'],['月','月曜','Mon'],['火','火曜','Tue'],['水','水曜','Wed'],['木','木曜','Thu'],
+    ['金','金曜','Fri'],['土','土曜','Sat'],['日','日曜','Sun'],['other','曜日未定','No fixed day']
+  ];
+  function circleDays(when) {
+    var found = [], matches = String(when || '').match(/(?:[月火水木金土日](?:[・、,／/]\s*[月火水木金土日])*)曜/g) || [];
+    matches.forEach(function(m){(m.match(/[月火水木金土日]/g)||[]).forEach(function(d){if(found.indexOf(d)<0)found.push(d);});});
+    return found;
+  }
+  function circleMatches(when, day) {
+    var days = circleDays(when);
+    return day === 'all' || (day === 'other' ? days.length === 0 : days.indexOf(day) >= 0);
+  }
+  function applyCircleFilter() {
+    var buttons = document.querySelectorAll('#circle-filter button');
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.day === circleDay));});
+    var cards = document.querySelectorAll('#circle-grid > .circle'), visible=0;
+    cards.forEach(function(c){c.hidden=!circleMatches(c.dataset.when,circleDay);if(!c.hidden)visible++;});
+    document.getElementById('circle-result').textContent = lang === 'en'
+      ? (visible ? visible + ' of ' + cards.length + ' circles' : 'No circles match this day.')
+      : (visible ? visible + '団体 / 全' + cards.length + '団体' : '該当するサークルはありません。');
+  }
+  function renderCircleFilter() {
+    var box = document.getElementById('circle-filter');
+    box.setAttribute('aria-label',lang==='en'?'Filter by activity weekday':'活動曜日で絞り込む');
+    box.innerHTML='';
+    circleDayOptions.forEach(function(opt){
+      var b=document.createElement('button');
+      b.type='button';b.dataset.day=opt[0];b.textContent=lang==='en'?opt[2]:opt[1];
+      b.addEventListener('click',function(){circleDay=opt[0];applyCircleFilter();});
+      box.appendChild(b);
+    });
+  }
   function renderCircles() {
     var g = document.getElementById('circle-grid');
     if (!g || !data.circles) return;
@@ -1090,10 +1133,9 @@
     var openNames = Array.from(g.querySelectorAll('.circle[open]')).map(function(d){return d.dataset.name;});
     g.innerHTML = ''; 
     data.circles.forEach(function (c) {
-      var d = document.createElement('details'); d.className = 'circle'; d.dataset.name = c.name; d.open = openNames.indexOf(c.name) >= 0;
-      var summary = document.createElement('summary'), b = document.createElement('b'); b.textContent = (lang === 'en' && c.en) ? c.en : c.name; summary.appendChild(b); d.appendChild(summary);
+      var d = document.createElement('details'); d.className = 'circle'; d.dataset.name = c.name; d.dataset.when = c.when || ''; d.open = openNames.indexOf(c.name) >= 0;
+      var summary = document.createElement('summary'), title = document.createElement('span'), b = document.createElement('b'); title.className='circle-summary-main'; b.textContent = (lang === 'en' && c.en) ? c.en : c.name; title.appendChild(b); if(c.when){var small=document.createElement('small');small.textContent=c.when;title.appendChild(small);} summary.appendChild(title); d.appendChild(summary);
       var content = document.createElement('div'); content.className = 'circle-content'; d.appendChild(content);
-      if (c.when) { var when = document.createElement('p'); when.textContent = (lang === 'en' ? 'Schedule: ' : '活動日時：') + c.when; content.appendChild(when); }
       var desc = document.createElement('p'); desc.textContent = (lang === 'en' && c.descEn) ? c.descEn : c.desc; content.appendChild(desc);
       (data.photos || []).filter(function(p){return p.group === 'サークル:' + c.name;}).forEach(function(p){content.appendChild(makeFigure(p));});
       if (c.name === 'ユー楽団') {
@@ -1114,6 +1156,8 @@
       }
       g.appendChild(d);
     });
+    renderCircleFilter();
+    applyCircleFilter();
     document.getElementById('circles').hidden = !data.circles.length;
   }
 
