@@ -3,11 +3,6 @@
 #   ホームページ(回覧版)には、今日から約2か月先までの行事だけが、日付の順に出ます。過ぎた行事は、自動で消えます(この下に残しておいてかまいません)。
 #   場所に https:// のアドレスを書くと、「【地図を開く】」などのリンクになります。
 #   English と English place は、なくてもOKです(なければ、日本語のまま出ます)。
-2026-10-10 | 10:00〜 | 区民会館 | 区民会館清掃(班長さん交代で実施・20,21,22,23班) | Community hall cleaning (group leaders take turns: groups 20, 21, 22, 23) | Community hall
-2026-10-10 | 13:00〜 | 区民会館 | 【お手伝い募集】運動会の準備 テント・机・椅子などの積み出し | [Volunteers needed] Sports day preparation: loading tents, tables and chairs | Community hall
-2026-10-10 | 13:00〜 | | 豚汁(運動会の昼食用)の買い出し | Shopping for the pork miso soup (tonjiru) for the sports-day lunch |
-2026-10-10 | 15:00〜 | 牛久運動広場(三中近く) https://www.google.com/maps/search/?api=1&query=%E7%89%9B%E4%B9%85%E9%81%8B%E5%8B%95%E5%BA%83%E5%A0%B4 | 【お手伝い募集】運動会の応援席の設置作業 グラウンドで約1時間の作業です。前日に来られる方は、ぜひお願いします | [Volunteers needed] Setting up spectator seating for the sports day. About one hour of work on the ground. If you can come the day before, please help | Ushiku Sports Field (near Ushiku 3rd Junior High) https://www.google.com/maps/search/?api=1&query=%E7%89%9B%E4%B9%85%E9%81%8B%E5%8B%95%E5%BA%83%E5%A0%B4
-2026-10-10 | 15:00〜 | 区民会館 | 豚汁の下処理 | Preparing the pork miso soup (tonjiru) | Community hall
 2026-10-11 | 7:00〜 | 牛久運動広場(三中近く) | 【お手伝い募集】運動会の応援席の設置作業 グラウンドで約1時間の作業です。当日、早めに来られる方は、ぜひお願いします | [Volunteers needed] Setting up spectator seating for the sports day. About one hour of work on the ground. If you can come early on the day, please help | Ushiku Sports Field (near Ushiku 3rd Junior High)
 2026-10-11 | 8:30開会 | 牛久運動広場(三中近く) https://www.google.com/maps/search/?api=1&query=%E7%89%9B%E4%B9%85%E9%81%8B%E5%8B%95%E5%BA%83%E5%A0%B4 | 牛久地区 市民体育祭(運動会) 事前申し込みなしで参加OK。昼食はおにぎり・トン汁。くじ引き商品もあります | Ushiku Area Citizens' Sports Festival. No advance registration needed. Lunch: rice balls and pork miso soup. Prizes from the lottery too | Ushiku Sports Field (near Ushiku 3rd Junior High) https://www.google.com/maps/search/?api=1&query=%E7%89%9B%E4%B9%85%E9%81%8B%E5%8B%95%E5%BA%83%E5%A0%B4
 2026-10-17 | 8:00〜 | 区民会館 | 区民会館 周囲の草取り(区民有志による環境整備) | Weeding around the community hall (environment work by volunteer residents) | Community hall
