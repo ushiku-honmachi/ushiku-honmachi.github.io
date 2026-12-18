@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>本町行政区 かっぱビンゴ</title>
+<meta name="build" content="20261218-zoom">
 <style>
 :root{color-scheme:dark;--bg:#102841;--card:#183953;--line:#456680;--text:#fff7e5;--muted:#d0e0e9;--gold:#ffdd79}
 *{box-sizing:border-box}
@@ -70,6 +71,14 @@ h1 span{display:block;color:#a7eac8;font-size:.65em;letter-spacing:.1em}
 @keyframes bow{from{transform:none}65%{transform:translateY(7px) scaleY(.65)}to{transform:translateY(5px) scaleY(.76)}}
 @keyframes tip{from{opacity:1}to{opacity:0}}
 @keyframes show-number{from{transform:translateY(-7%) scale(.55,.14);color:transparent}32%{color:transparent}80%{transform:translateY(4%) scale(1.02)}to{transform:none}}
+/* お皿で番号が見えた後、会場の後方からも読める全画面表示へ */
+#number-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#ffdd79;color:#102841;overflow:hidden}
+#number-dialog::backdrop{background:#102841}
+#number-dismiss{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:radial-gradient(ellipse at 50% 35%,#fff5c2 0,#ffdd79 60%,#ecb44b 100%);color:#102841;cursor:pointer;overflow:hidden}
+#zoom-value{display:block;font-size:min(69vw,76vh);font-weight:950;line-height:.95;letter-spacing:-.055em;font-variant-numeric:tabular-nums;transform-origin:center;white-space:nowrap}
+#zoom-hint{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:clamp(12px,2.4vw,20px);line-height:1.2;color:#263a49;font-weight:700}
+#number-dismiss:focus-visible{outline:4px solid #102841;outline-offset:-6px}
+@supports(height:100dvh){#zoom-value{font-size:min(69vw,76dvh)}}
 </style>
 </head>
 <body>
@@ -138,6 +147,12 @@ h1 span{display:block;color:#a7eac8;font-size:.65em;letter-spacing:.1em}
   <ul class="numbers board" id="board"></ul>
 </details>
 </main>
+<dialog id="number-dialog" aria-label="今回の抽選番号">
+  <button type="button" id="number-dismiss" aria-label="大きな番号表示を閉じる">
+    <span id="zoom-value" aria-hidden="true"></span>
+    <span id="zoom-hint">画面をタップして戻る</span>
+  </button>
+</dialog>
 <script src="bingo-drum-ja.js?v=1"></script>
 <script>
 const maxNumber = 75;
@@ -146,6 +161,30 @@ const allNumbers = Array.from({length: maxNumber}, (_, index) => index + 1);
 const drawPanel = document.querySelector('.draw');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let drawTimer = 0;
+let zoomTimer = 0;
+const zoomDialog = document.querySelector('#number-dialog');
+const zoomValue = document.querySelector('#zoom-value');
+const zoomDismiss = document.querySelector('#number-dismiss');
+function drawBusy(){return Boolean(drawTimer || zoomTimer || zoomDialog.open);}
+function showNumberZoom(number){
+  zoomTimer = 0;
+  if (drawn.at(-1) !== number) {render();return;}
+  const source = current.getBoundingClientRect();
+  zoomValue.textContent = number;
+  zoomDismiss.setAttribute('aria-label',number + '番。タップして戻る');
+  zoomDialog.showModal();
+  render();
+  const target = zoomValue.getBoundingClientRect();
+  if (!reducedMotion.matches && typeof zoomValue.animate === 'function') {
+    const dx=source.left+source.width/2-target.left-target.width/2;
+    const dy=source.top+source.height/2-target.top-target.height/2;
+    const scale=Math.min(1,source.height*.7/Math.max(1,target.height));
+    zoomValue.animate([{transform:`translate(${dx}px,${dy}px) scale(${scale})`},{transform:'translate(0,0) scale(1)'}],{duration:600,easing:'cubic-bezier(.18,.68,.2,1)'});
+    zoomDialog.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
+  }
+}
+zoomDismiss.addEventListener('click',()=>zoomDialog.close());
+zoomDialog.addEventListener('close',()=>{render();if(!next.disabled)next.focus({preventScroll:true});});
 const current = document.querySelector('#current');
 const status = document.querySelector('#status');
 const next = document.querySelector('#next');
@@ -161,7 +200,7 @@ const audioToggle = document.querySelector('#audio-toggle');
 const audio = new Audio();
 const repeatCall = document.querySelector('#repeat-call');
 repeatCall.addEventListener('click', () => {
-  if (!drawTimer && drawn.length) announce(drawn.at(-1), true);
+  if (!drawBusy() && drawn.length) announce(drawn.at(-1), true);
 });
 const voiceAvailable = typeof bingoVoiceJa !== 'undefined';
 const audioMessage = document.querySelector('#audio-message');
@@ -223,14 +262,14 @@ function render() {
   drawPanel.classList.toggle('waiting', !latest);
   const complete = drawn.length === maxNumber;
   repeatCall.hidden = !announceNumbers || !latest;
-  repeatCall.disabled = false;
+  repeatCall.disabled = drawBusy();
   current.textContent = latest ?? '—';
   status.textContent = complete ? '全75個の番号が出ました' : '1〜75番の中から抽選します';
   progress.textContent = '抽選済み ' + drawn.length + ' / ' + maxNumber;
-  next.disabled = complete || Boolean(drawTimer);
-  reset.disabled = drawn.length === 0 || Boolean(drawTimer);
+  next.disabled = complete || drawBusy();
+  reset.disabled = drawn.length === 0 || drawBusy();
   undoReset.hidden = !previous.length;
-  undoReset.disabled = Boolean(drawTimer);
+  undoReset.disabled = drawBusy();
   previousInfo.textContent = previous.length
     ? previous.length + '個 抽選済み　最後は' + previous.at(-1) + '番'
     : '';
@@ -256,11 +295,13 @@ function revealNumber(number) {
   drawPanel.classList.add('reveal');
   drawn.push(number);
   save();
+  // お辞儀の0.6秒の演出が終わった後、皿の番号をしっかり見せてから拡大する。
+  zoomTimer = window.setTimeout(()=>showNumberZoom(number),1200);
   render();
 }
 
 next.addEventListener('click', () => {
-  if (drawTimer) return;
+  if (drawBusy()) return;
   const remaining = allNumbers.filter(number => !drawn.includes(number));
   if (!remaining.length) return;
   const number = remaining[Math.floor(Math.random() * remaining.length)];
@@ -276,7 +317,7 @@ next.addEventListener('click', () => {
 });
 
 reset.addEventListener('click', () => {
-  if (drawTimer || !drawn.length) return;
+  if (drawBusy() || !drawn.length) return;
   const notice = previous.length ? '前回の記録は、今回の記録に置き換わります。' : '';
   if (!confirm('今の抽選を保存して、最初から始めますか？' + notice)) return;
   previous = drawn;
@@ -289,7 +330,7 @@ reset.addEventListener('click', () => {
 });
 
 undoReset.addEventListener('click', () => {
-  if (drawTimer || !previous.length) return;
+  if (drawBusy() || !previous.length) return;
   if (drawn.length && !confirm('前の抽選（最後は' + previous.at(-1) + '番）に戻しますか？ 今の抽選も保存されます。')) return;
   audio.pause();
   drawPanel.classList.remove('reveal');
@@ -303,8 +344,11 @@ undoReset.addEventListener('click', () => {
 window.addEventListener('storage', event => {
   if (event.key !== storageKey && event.key !== null) return;
   window.clearTimeout(drawTimer);
-  audio.pause();
+  window.clearTimeout(zoomTimer);
   drawTimer = 0;
+  zoomTimer = 0;
+  if(zoomDialog.open)zoomDialog.close();
+  audio.pause();
   drawPanel.classList.remove('mixing', 'reveal');
   ({ drawn, previous } = restore());
   render();
