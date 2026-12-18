@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="本町行政区">
-<meta name="build" content="20261218d">
+<meta name="build" content="20261218e">
 <script>
 /* 古いページが残っていたら、自動で最新に読み込み直す(開いた時と、アプリに戻った時) */
 (function () {
@@ -241,6 +241,7 @@
   .intro strong { color:#1d4e7a; }
   .list li { border-bottom:1px dotted #b9b27a; }
   .list .date { color:#d2461e; }
+  #news-list li.news-recent { border:2px solid #e5322d; border-radius:10px; padding:12px 10px; margin:7px 0; }
   .btn { background:var(--main); border-radius:999px; box-shadow:0 3px 0 var(--main-dark); }
   .btn.alt { background:#fff; border:2px solid var(--main); box-shadow:0 3px 0 var(--main-dark); }
   .more { border-radius:999px; border-color:var(--main); }
@@ -671,9 +672,10 @@
     return lines(text).map(function (l) {
       var p = l.split('|').map(function (x) { return x.trim(); });
       if (p.length === 1) return { date: '', text: p[0], en: '', until: '' };
+      var updated = p.length >= 3 && /^更新日:\d{4}-\d{2}-\d{2}$/.test(p[p.length-1]) ? p.pop().slice(4) : '';
       var schedule = p.length >= 3 && /^(開催日|締切|休館期間):\d{4}-\d{2}-\d{2}([,〜]\d{4}-\d{2}-\d{2})*$/.test(p[p.length-1]) ? p.pop().split(':') : null;
       var dm = p[0].split(/[~〜～]/);
-      return { date: dm[0].trim(), schedule: schedule, until: (dm[1] || '').trim(), text: p[1], en: p.slice(2).join(' | ') };
+      return { date: dm[0].trim(), updated: updated, schedule: schedule, until: (dm[1] || '').trim(), text: p[1], en: p.slice(2).join(' | ') };
     });
   }
   function addLinkedText(el, text) {
@@ -831,9 +833,10 @@
       }
       var t = document.createElement('span');
       t.className = 'text';
-      var dn = dayNum(it.date), tn = todayNum();
-      if (!it.ended && dn !== null && dn - tn <= 1 && tn - dn <= 14 && listEl.id === 'news-list') {
-        var nw = document.createElement('span'); nw.className = 'new'; nw.textContent = 'NEW'; t.appendChild(nw);
+      var dn = dayNum(it.updated || it.date), tn = todayNum();
+      if (!it.ended && dn !== null && dn <= tn && tn - dn < 14 && listEl.id === 'news-list') {
+        li.classList.add('news-recent');
+        var nw = document.createElement('span'); nw.className = 'new'; nw.textContent = it.updated ? (lang === 'en' ? 'UPDATED' : '更新') : 'NEW'; t.appendChild(nw);
       }
       if (lang === 'en' && it.en) {
         addLinkedText(t, it.en);
