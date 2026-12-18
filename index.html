@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="本町行政区">
-<meta name="build" content="20261218c">
+<meta name="build" content="20261218d">
 <script>
 /* 古いページが残っていたら、自動で最新に読み込み直す(開いた時と、アプリに戻った時) */
 (function () {
@@ -700,6 +700,20 @@
     if (it.until && (!end || it.until < end)) end = it.until;
     return !end || end >= td;
   }
+  // 実施日・締切・休館期間で並べる。日付のない一般のお知らせは最後。
+  function orderNews(items, td) {
+    function key(it) {
+      if (!it.schedule) return '9999-99-99';
+      var dates = it.schedule[1].split(/[,〜]/).sort();
+      if (it.schedule[1].indexOf('〜') !== -1 && dates[0] <= td && dates[dates.length-1] >= td) return td;
+      return dates.filter(function(d){return d >= td;})[0] || dates[dates.length-1];
+    }
+    return items.filter(function(it){return newsVisible(it,td);}).sort(function(a,b){
+      var ka=key(a), kb=key(b);
+      if (ka !== kb) return ka.localeCompare(kb);
+      return String(b.date || '').localeCompare(String(a.date || ''));
+    });
+  }
   function isPast(date) {
     var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(date);
     if (!m) return false;
@@ -792,13 +806,13 @@
       if (limit && n >= limit) li.hidden = true;
       if (dim && isPast(it.date)) li.className = 'past';
       if (it.ended) li.className = 'ended';
-      if (it.date) {
+      if (listEl.id === 'news-list' ? !!it.schedule : !!it.date) {
         var d = document.createElement('span');
         d.className = 'date';
         if (listEl.id === 'news-list') {
-          var labels = {'開催日':'Event date', '締切':'Deadline', '休館期間':'Closed', '掲載日':'Posted'};
-          var kind = it.schedule ? it.schedule[0] : '掲載日';
-          var dates = it.schedule ? it.schedule[1] : it.date;
+          var labels = {'開催日':'Event date', '締切':'Deadline', '休館期間':'Closed'};
+          var kind = it.schedule[0];
+          var dates = it.schedule[1];
           var label = document.createElement('small');
           label.textContent = lang === 'en' ? labels[kind] : kind;
           d.appendChild(label);
@@ -1123,7 +1137,7 @@
     document.getElementById('refresh-btn').setAttribute('aria-label', lang === 'en' ? 'Load latest page' : '最新版を読み込む');
     var nl = document.getElementById('news-list'), el = document.getElementById('events-list');
     if (data.newsErr) nl.innerHTML = '<li class="empty"></li>', nl.firstChild.textContent = tx(X.newsFail);
-    else if (data.news) renderList(nl, (data.pNews || []).concat(data.news).filter(function(it){return newsVisible(it,todayStr());}), tx(X.noNews), LIMIT, document.getElementById('news-more'), false);
+    else if (data.news) renderList(nl, orderNews((data.pNews || []).concat(data.news), todayStr()), tx(X.noNews), LIMIT, document.getElementById('news-more'), false);
     if (data.eventsErr) el.innerHTML = '<li class="empty"></li>', el.firstChild.textContent = tx(X.eventsFail);
     else if (data.events) renderEvents(el, circEvents((data.pEvents || []).map(function (x) { return { date: x.date, time: '', place: '', text: x.text, en: x.en, placeEn: '' }; }).concat(data.events)), tx(X.noEvents));
     if (data.news && data.news.length && /^\d{4}-\d{1,2}-\d{1,2}/.test(data.news[0].date))
@@ -1169,6 +1183,10 @@
           j.posts.forEach(function (x) {
             var it = { date: String(x.date || ''), text: String(x.text || ''), en: String(x.en || '') };
             if (!it.text || /^2026-10-10(?:$|T)/.test(it.date)) return; // 指定された旧投稿は公開しない
+            if (x.kind !== 'event') {
+              var tagged = /^\[開催日:(\d{4}-\d{2}-\d{2})\]\s*/.exec(it.text);
+              if (tagged) { it.schedule = ['開催日',tagged[1]]; it.text = it.text.slice(tagged[0].length); }
+            }
             (x.kind === 'event' ? data.pEvents : data.pNews).push(it);
           });
           render();

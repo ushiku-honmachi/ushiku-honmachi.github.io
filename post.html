@@ -33,6 +33,7 @@
   #msg.ok { color:#1a6b3a; }
   #msg.ng { color:#b3261e; }
   .show { display:flex; align-items:center; gap:8px; margin-top:8px; font-size:0.95rem; cursor:pointer; }
+  .show[hidden] { display:none; }
   .show input { width:22px; height:22px; }
   .warn { font-size:0.85rem; color:var(--text-dim); background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-top:14px; }
 </style>
@@ -48,9 +49,10 @@
       <label><input type="radio" name="kind" value="event"><span>行事予定</span></label>
     </div>
 
-    <label class="t" for="date">日付</label>
+    <label class="show" id="dated-choice"><input id="dated-news" type="checkbox"> 実施日のあるお知らせ</label>
+    <label class="t" for="date" id="date-label">掲載日</label>
     <input type="date" id="date" required>
-    <p class="hint">お知らせは、書いた日のままで大丈夫です。行事予定は、行事の日を選びます。</p>
+    <p class="hint">行事のお知らせは「実施日のあるお知らせ」にチェックして日付を選び、1件ずつ投稿してください。</p>
 
     <label class="t" for="text">内容</label>
     <textarea id="text" maxlength="400" required placeholder="例: 10月12日の清掃は、雨のため中止です"></textarea>
@@ -80,6 +82,15 @@
     document.getElementById('pass').type = this.checked ? 'text' : 'password';
   });
 
+  function dateMode() {
+    var event = f.querySelector('input[name=kind]:checked').value === 'event';
+    var dated = !event && document.getElementById('dated-news').checked;
+    document.getElementById('dated-choice').hidden = event;
+    document.getElementById('date-label').textContent = event || dated ? '実施日' : '掲載日';
+    document.getElementById('text').maxLength = dated ? 380 : 400;
+  }
+  f.querySelectorAll('input[name=kind], #dated-news').forEach(function(el){el.addEventListener('change',dateMode);});
+  dateMode();
   function say(t, ok) { msg.textContent = t; msg.className = ok ? 'ok' : 'ng'; }
 
   f.addEventListener('submit', function (ev) {
@@ -87,10 +98,12 @@
     var url = window.HONMACHI_RANK_URL;
     if (!url) { say('まだ準備中です(送り先が設定されていません)。', false); return; }
     var kind = f.querySelector('input[name=kind]:checked').value;
+    var dated = kind === 'news' && document.getElementById('dated-news').checked;
+    var actualDate = document.getElementById('date').value;
     var body = {
       type: 'post', kind: kind,
-      date: document.getElementById('date').value,
-      text: document.getElementById('text').value,
+      date: dated ? new Date(Date.now()+9*3600000).toISOString().slice(0,10) : actualDate,
+      text: (dated ? '[開催日:' + actualDate + '] ' : '') + document.getElementById('text').value,
       en: document.getElementById('en').value,
       pass: document.getElementById('pass').value
     };
