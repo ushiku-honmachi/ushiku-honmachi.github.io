@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="本町行政区">
-<meta name="build" content="20261218b">
+<meta name="build" content="20261218c">
 <script>
 /* 古いページが残っていたら、自動で最新に読み込み直す(開いた時と、アプリに戻った時) */
 (function () {
@@ -1168,7 +1168,7 @@
           data.pNews = []; data.pEvents = [];
           j.posts.forEach(function (x) {
             var it = { date: String(x.date || ''), text: String(x.text || ''), en: String(x.en || '') };
-            if (!it.text) return;
+            if (!it.text || /^2026-10-10(?:$|T)/.test(it.date)) return; // 指定された旧投稿は公開しない
             (x.kind === 'event' ? data.pEvents : data.pNews).push(it);
           });
           render();
