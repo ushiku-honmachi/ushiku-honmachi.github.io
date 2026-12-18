@@ -1,31 +1,29 @@
-# サークルの書き方: 「サークル名 | 活動日時 | 場所 | ひとこと説明 | English name | English説明」を1行ずつ。
-#   日時・場所・説明・Englishは、なければ空のままでOKです(例: 卓球 | 毎週火曜 10:00〜 | | | Table tennis)。
-#   行の先頭に # を付けると、表示されなくなります。
-# 活動日時は、令和8年10月の「本町サークル活動予定」(PDF)にもとづきます。変わったときは、この行を書き換えてください。
-飛翔(吹き矢) | 毎週日曜 午前 | 区民会館 ホール |  | Hisho (Fukiya blowgun)
-麻雀(健康麻雀) | 毎週金曜 午後 | 区民会館 ホール |  | Mahjong
-麻雀Ⅱ(健康麻雀) | 毎週日曜 午後 | 区民会館 ホール |  | Mahjong II
-卓球 | 毎週金曜 午前 | 区民会館 ホール |  | Table tennis
-卓球Ⅱ | 毎週月曜 午後 | 区民会館 ホール |  | Table tennis II
-かっぱつ体操 | 毎週月曜 午後 | 区民会館 ホール |  | Kappatsu exercise
-ラウンド本町(ダンス) | 毎週月曜 午前 | 区民会館 ホール |  | Round Honmachi (dance)
-アシュタンガヨガ | 月曜 午前(不定期の練習会) | 区民会館 ホール |  | Ashtanga yoga
-いきいきヨガ | 毎週火曜 午前 | 区民会館 ホール |  | Ikiiki yoga
-輪投げクラブ | 毎週火曜 午後 | 区民会館 ホール |  | Ring toss club
-ニチレクボール | 毎週水曜 午前 | 区民会館 ホール |  | Nichireku ball
-カラオケ | 毎週水曜 午後 | 区民会館 ホール |  | Karaoke
-DB(牛久ブリッジクラブ) | 水曜 午後(年6回) | 区民会館 ホール | ブリッジ(トランプ) | DB (Ushiku Bridge Club)
-大正琴 | 第2・4水曜 午後 | 区民会館 メディアルーム |  | Taishogoto
-花裕々フラワーアレンジメント | 第3水曜 午後 | 区民会館 メディアルーム |  | Flower arrangement
-太極拳 | 毎週木曜 午前 | 区民会館 ホール |  | Tai chi
-コールさくら(コーラス) | 毎週木曜 午後 | 区民会館 ホール |  | Chor Sakura (chorus)
-うしくりとむ短歌の会 | 第1木曜 午後 | 区民会館 メディアルーム |  | Ushikuritomu tanka group
-日本舞踊 | 第1土曜 午前 | 区民会館 ホール |  | Japanese dance
-詩吟の会 | 第3・4土曜 午前 | 区民会館 ホール |  | Shigin poetry chanting
-森山ダンススクール | 不定期の土曜 午後 | 区民会館 ホール |  | Moriyama dance school
-本町シニアクラブ | 月1回 土曜 午後 | 区民会館 ホール | シニア会 | Honmachi senior club
-咲名 | 不定期の土曜 午後 | 区民会館 メディアルーム |  | Sakina
-牛久水彩クラブ | 不定期の土曜 午後 | 区民会館 メディアルーム |  | Ushiku watercolor club
-ユー楽団 | 第2・4日曜 午後 | 区民会館 メディアルーム |  | Yu band
-エンジョイウクレレ | 月2回 月曜 午後 | 区民会館 メディアルーム |  | Enjoy ukulele
-ロケラニ(焼き物) |  |  |  | Rokelani (pottery)
+# サークル名 | 活動日時 | 場所（空欄・非表示） | 活動内容 | English name | English description
+# サークル一覧ホーム用.pdf に基づく。写真は photos.txt の「サークル:サークル名 | 画像ファイル | 説明」で追加。
+飛翔 | 日曜日 午前 |  | 吹き矢の練習・腹式呼吸で健康増進を図る会 | Hisho (Fukiya blowgun) | Blowgun practice and abdominal breathing for better health.
+麻雀 | 金曜日 午後 |  | 麻雀による親睦会 | Mahjong | Social mahjong.
+麻雀（Ⅱ） | 日曜日 午後 |  | 麻雀による親睦会 | Mahjong II | Social mahjong.
+ラウンド本町 | 月曜日 午前 |  | フォークダンスの一種で社交ダンスの要素を取り入れたダンスの練習 | Round Honmachi | Round dance practice incorporating ballroom dance elements.
+いきいきヨガ | 火曜日 午前 |  | ベーシックヨガ（リラックスヨガ）の練習 | Ikiiki yoga | Basic relaxation yoga practice.
+輪投げクラブ | 火曜日 午後 |  | 国際輪投げ教会公式輪投げを楽しむ会・市大会、県大会出場 | Ring toss club | Official ring toss practice and participation in city and prefectural competitions.
+花裕々フラワーアレンジメント | 第3水曜日 午前 |  | フラワーアレンジ勉強会 | Flower arrangement | Flower arrangement study group.
+カラオケ | 水曜日 午後 |  | 気軽にカラオケを楽しむ会 | Karaoke | Casual karaoke.
+大正琴 | 第2・第4水曜日 午後 |  | 大正琴の練習と親睦会 | Taishogoto | Taishogoto practice and social gatherings.
+太極拳 | 木曜日 午前 |  | 太極拳（24段式、8段式）の練習 | Tai chi | Tai chi practice (24- and 8-form).
+コールさくら | 木曜日 午後 |  | キーボードのリードで哀愁あふれる歌の合唱を楽しむ会 | Chor Sakura | Choral singing with keyboard accompaniment.
+卓球 | 金曜日 午前 |  | 卓球を通じて体力の維持と交流を図る会 | Table tennis | Fitness and friendship through table tennis.
+卓球Ⅱ | 月曜日 午後 |  | 卓球を通じて体力の維持と交流を図る会 | Table tennis II | Fitness and friendship through table tennis.
+森山ダンススクール | 土曜日 午後（月2回） |  | 社交ダンスの練習 | Moriyama dance school | Ballroom dance practice.
+詩吟の会 | 土曜日（月2回） |  | 詩吟の練習 | Shigin poetry chanting | Shigin poetry chanting practice.
+うしくりとむ短歌の会 | 第1木曜日 午後 |  | 短歌勉強会 | Ushikuritomu tanka group | Tanka poetry study group.
+ＤＢ（牛久ブリッジクラブ） | 第1水曜日（年6回） |  | トランプゲームを通じて親睦を図る・つくばサークルと合同活動 | DB (Ushiku Bridge Club) | Social card games and joint activities with the Tsukuba circle.
+ユー楽団 | 第2日曜日 午後 |  | バンド演奏の練習 | Yu band | Band practice.
+本町シニアクラブ | 土曜日 午後（月1回） |  | 輪投げ、各種講演等を通じて親睦を図る会 | Honmachi senior club | Social gatherings through ring toss, lectures and other activities.
+咲名 | 土曜日 午後（月1回） |  | トータルビューティーＳＡＱＩＮＡ愛用者のアフターフォロー | Sakina | Follow-up support for SAQINA beauty product users.
+日本舞踊 | 第1土曜日 午前 |  | 日本舞踊の練習を通じて親睦を図る会 | Japanese dance | Friendship through Japanese dance practice.
+かっぱつ体操 | 月曜日 午後 |  | 牛久かっぱつ体操や脳トレを通じてフレイル予防と親睦を図る会 | Kappatsu exercise | Frailty prevention and friendship through exercise and brain training.
+エンジョイウクレレ | 年数回 |  | ウクレレを通じた親睦の会 | Enjoy ukulele | Friendship through ukulele.
+ロケラニ（焼き物） | 年数回 |  | 焼き物を通じた親睦の会 | Rokelani (pottery) | Friendship through pottery.
+ニチレクボール | 毎週水曜日 午前 |  | ボールゲーム親睦会 | Nichireku ball | Social ball games.
+アシュタンガヨガ | 月曜日 午前（不定期） |  | 高度なヨガ練習会 | Ashtanga yoga | Advanced yoga practice.
+牛久水彩クラブ | 土曜日 午後（不定期） |  | 絵画の勉強会 | Ushiku watercolor club | Painting study group.

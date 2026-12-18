@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="本町行政区">
-<meta name="build" content="20261212e">
+<meta name="build" content="20261218a">
 <script>
 /* 古いページが残っていたら、自動で最新に読み込み直す(開いた時と、アプリに戻った時) */
 (function () {
@@ -303,7 +303,17 @@
   .circle-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-top:12px; }
   .circle-grid[hidden] { display:none; }
   .circle { background:#fffbe0; border:2px solid var(--border); border-radius:12px; padding:10px 12px; box-shadow:0 2px 0 var(--yellow-d); }
-  .circle b { display:block; font-size:1.1rem; color:var(--main-dark); line-height:1.4; }
+  .circle { min-width:0; align-self:start; }
+  .circle > summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; }
+  .circle > summary::-webkit-details-marker { display:none; }
+  .circle > summary::after { content:"＋"; color:var(--main-dark); font-size:1.25rem; flex:none; }
+  .circle[open] > summary::after { content:"−"; }
+  .circle > summary:focus-visible { outline:3px solid var(--main); outline-offset:3px; }
+  .circle b { overflow-wrap:anywhere;  display:block; font-size:1.1rem; color:var(--main-dark); line-height:1.4; }
+  .circle-content { border-top:1px solid var(--border); padding-top:8px; margin-top:8px; }
+  .circle-content p { margin:7px 0; overflow-wrap:anywhere; }
+  .circle-content figure { margin:8px 0 0; }
+  .circle-content img { display:block; max-width:100%; height:auto; border-radius:8px; }
   .circle span { display:block; font-size:.9rem; color:var(--text-dim); line-height:1.5; margin-top:2px; }
   .tab-off { display:none !important; }
   nav a.active { background:#fff08a; outline:3px solid var(--main); box-shadow:0 2px 0 var(--yellow-d); }
@@ -495,9 +505,9 @@
       <p class="note" id="cal-hint">赤い点のある日を押すと、その日の行事が出ます。</p>
       <div class="cal-day" id="cal-day" hidden><ul class="list" id="cal-day-list"></ul></div>
     </div>
-    <details style="margin-top:18px"><summary style="font-weight:bold;cursor:pointer">12月の行事予定表（最新版・回覧資料より）</summary><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.86em;margin-top:12px"><thead><tr><th style="border:1px solid #999;padding:6px">日</th><th style="border:1px solid #999;padding:6px">時間</th><th style="border:1px solid #999;padding:6px">場所</th><th style="border:1px solid #999;padding:6px">行事名</th><th style="border:1px solid #999;padding:6px">内容</th></tr></thead><tbody><tr><td style="border:1px solid #999;padding:6px">1日（火）</td><td style="border:1px solid #999;padding:6px">午後</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">広報紙・回覧配布</td><td style="border:1px solid #999;padding:6px">広報紙等及び回覧資料の配布</td></tr><tr><td style="border:1px solid #999;padding:6px">1日（火）</td><td style="border:1px solid #999;padding:6px">14:00～</td><td style="border:1px solid #999;padding:6px">牛久二小～</td><td style="border:1px solid #999;padding:6px">社協合同 下校見守り</td><td style="border:1px solid #999;padding:6px">1・2年生の下校見守り</td></tr><tr><td style="border:1px solid #999;padding:6px">5日（土）</td><td style="border:1px solid #999;padding:6px">10:00～</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">区民会館清掃</td><td style="border:1px solid #999;padding:6px">1～5班</td></tr><tr><td style="border:1px solid #999;padding:6px">8日（火）</td><td style="border:1px solid #999;padding:6px">14:00～</td><td style="border:1px solid #999;padding:6px">牛久二小～</td><td style="border:1px solid #999;padding:6px">社協合同 下校見守り</td><td style="border:1px solid #999;padding:6px">1・2年生の下校見守り</td></tr><tr><td style="border:1px solid #999;padding:6px">10日（木）</td><td style="border:1px solid #999;padding:6px">15:00～</td><td style="border:1px solid #999;padding:6px">防犯パトロール</td><td style="border:1px solid #999;padding:6px">本町 下校見守り</td><td style="border:1px solid #999;padding:6px">区内パトロールとゴミ拾い</td></tr><tr><td style="border:1px solid #999;padding:6px">12日（土）</td><td style="border:1px solid #999;padding:6px">10:00～</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">餅つき大会準備</td><td style="border:1px solid #999;padding:6px">区民有志による事前準備</td></tr><tr><td style="border:1px solid #999;padding:6px">12日（土）</td><td style="border:1px solid #999;padding:6px">13:00～</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">シニアクラブ定例会</td><td style="border:1px solid #999;padding:6px">会議・親睦会</td></tr><tr><td style="border:1px solid #999;padding:6px">13日（日）</td><td style="border:1px solid #999;padding:6px">10:00～</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">餅つき大会</td><td style="border:1px solid #999;padding:6px">月間行事表の記載（個別案内は11時）</td></tr><tr><td style="border:1px solid #999;padding:6px">15日（火）</td><td style="border:1px solid #999;padding:6px">14:00～</td><td style="border:1px solid #999;padding:6px">牛久二小～</td><td style="border:1px solid #999;padding:6px">社協合同 下校見守り</td><td style="border:1px solid #999;padding:6px">1・2年生の下校見守り</td></tr><tr style="background:#d5edf1;color:#183b40;font-weight:bold"><td style="border:1px solid #999;padding:6px">19日（土）</td><td style="border:1px solid #999;padding:6px">10:00～</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">区民会館大清掃</td><td style="border:1px solid #999;padding:6px">班長さんと区内有志</td></tr><tr><td style="border:1px solid #999;padding:6px">25日（金）</td><td style="border:1px solid #999;padding:6px">13:00～</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">広報配布</td><td style="border:1px solid #999;padding:6px">広報紙・回覧等配布</td></tr><tr><td style="border:1px solid #999;padding:6px">26日（土）</td><td style="border:1px solid #999;padding:6px">12:00～</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">運営委員会・役員会</td><td style="border:1px solid #999;padding:6px"></td></tr><tr><td style="border:1px solid #999;padding:6px">12/29～1/3</td><td style="border:1px solid #999;padding:6px">―</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">休館</td><td style="border:1px solid #999;padding:6px"></td></tr></tbody></table></div><p class="note">令和8年12月の回覧資料に基づく掲載用一覧です。原本PDFではありません。</p></details>
+    <details id="dec-schedule" data-month="2026-12" hidden style="margin-top:18px"><summary style="font-weight:bold;cursor:pointer">12月の行事予定表（最新版・回覧資料より）</summary><p><a class="btn" href="events-2026-12.pdf" target="_blank" rel="noopener">12月の行事予定表（PDF原本）</a></p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.86em;margin-top:12px"><thead><tr><th style="border:1px solid #999;padding:6px">日</th><th style="border:1px solid #999;padding:6px">時間</th><th style="border:1px solid #999;padding:6px">場所</th><th style="border:1px solid #999;padding:6px">行事名</th><th style="border:1px solid #999;padding:6px">内容</th></tr></thead><tbody><tr><td style="border:1px solid #999;padding:6px">1日（火）</td><td style="border:1px solid #999;padding:6px">午後</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">広報紙・回覧配布</td><td style="border:1px solid #999;padding:6px">広報紙等及び回覧資料の配布</td></tr><tr><td style="border:1px solid #999;padding:6px">1日（火）</td><td style="border:1px solid #999;padding:6px">14:00～</td><td style="border:1px solid #999;padding:6px">牛久二小～</td><td style="border:1px solid #999;padding:6px">社協合同 下校見守り</td><td style="border:1px solid #999;padding:6px">1・2年生の下校見守り</td></tr><tr><td style="border:1px solid #999;padding:6px">5日（土）</td><td style="border:1px solid #999;padding:6px">10:00～</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">区民会館清掃</td><td style="border:1px solid #999;padding:6px">1～5班</td></tr><tr><td style="border:1px solid #999;padding:6px">8日（火）</td><td style="border:1px solid #999;padding:6px">14:00～</td><td style="border:1px solid #999;padding:6px">牛久二小～</td><td style="border:1px solid #999;padding:6px">社協合同 下校見守り</td><td style="border:1px solid #999;padding:6px">1・2年生の下校見守り</td></tr><tr><td style="border:1px solid #999;padding:6px">10日（木）</td><td style="border:1px solid #999;padding:6px">15:00～</td><td style="border:1px solid #999;padding:6px">防犯パトロール</td><td style="border:1px solid #999;padding:6px">本町 下校見守り</td><td style="border:1px solid #999;padding:6px">区内パトロールとゴミ拾い</td></tr><tr><td style="border:1px solid #999;padding:6px">12日（土）</td><td style="border:1px solid #999;padding:6px">10:00～</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">餅つき大会準備</td><td style="border:1px solid #999;padding:6px">区民有志による事前準備</td></tr><tr><td style="border:1px solid #999;padding:6px">12日（土）</td><td style="border:1px solid #999;padding:6px">13:00～</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">シニアクラブ定例会</td><td style="border:1px solid #999;padding:6px">会議・親睦会</td></tr><tr><td style="border:1px solid #999;padding:6px">13日（日）</td><td style="border:1px solid #999;padding:6px">10:00～</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">餅つき大会</td><td style="border:1px solid #999;padding:6px">月間行事表の記載（個別案内は11時）</td></tr><tr><td style="border:1px solid #999;padding:6px">15日（火）</td><td style="border:1px solid #999;padding:6px">14:00～</td><td style="border:1px solid #999;padding:6px">牛久二小～</td><td style="border:1px solid #999;padding:6px">社協合同 下校見守り</td><td style="border:1px solid #999;padding:6px">1・2年生の下校見守り</td></tr><tr style="background:#d5edf1;color:#183b40;font-weight:bold"><td style="border:1px solid #999;padding:6px">19日（土）</td><td style="border:1px solid #999;padding:6px">10:00～</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">区民会館大清掃</td><td style="border:1px solid #999;padding:6px">班長さんと区内有志</td></tr><tr><td style="border:1px solid #999;padding:6px">25日（金）</td><td style="border:1px solid #999;padding:6px">13:00～</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">広報配布</td><td style="border:1px solid #999;padding:6px">広報紙・回覧等配布</td></tr><tr><td style="border:1px solid #999;padding:6px">26日（土）</td><td style="border:1px solid #999;padding:6px">12:00～</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">運営委員会・役員会</td><td style="border:1px solid #999;padding:6px"></td></tr><tr><td style="border:1px solid #999;padding:6px">12/29～1/3</td><td style="border:1px solid #999;padding:6px">―</td><td style="border:1px solid #999;padding:6px">区民会館</td><td style="border:1px solid #999;padding:6px">休館</td><td style="border:1px solid #999;padding:6px"></td></tr></tbody></table></div><p class="note">令和8年12月の回覧資料に基づく掲載用一覧です。PDF原本は上のボタンから開けます。</p></details>
     <div class="news-photos" id="events-pdf" style="margin-top:18px;"></div>
-    <p class="note" id="events-pdf-note" hidden data-i="events_pdf_note">旧PDFは掲載を取り下げました。最新の12月行事予定表は上の一覧をご確認ください。</p>
+    <p class="note" id="events-pdf-note" hidden data-i="events_pdf_note">今月の月間予定表は準備中です。</p>
     <div id="events-text" hidden>
     <div class="group-title" style="margin-top:22px;" id="soon-title">これからの予定(約2か月)</div>
     <div class="card"><ul class="list" id="events-list"><li class="empty" data-i="loading">読み込み中です…</li></ul></div>
@@ -595,7 +605,7 @@
     intro4:['また区民会館においてサークル活動「吹き矢」「卓球」「麻雀」「ダンス」「ヨガ」「大正琴」「太極拳」「詩吟」「短歌」「日本舞踊」「バンド」「ニチレクボール」「輪投げクラブ」「カラオケクラブ」など２０余のサークル団体が年間を通じて活動しています。','At the community hall, more than twenty circles are active all year round, including blowgun, table tennis, mahjong, dance, yoga, taishogoto, tai chi, shigin poetry chanting, tanka, Japanese dance, bands, Nichireku ball, a ring toss club and a karaoke club.'],
     song_more:['ほかのバージョンも聞く(2026年版・行進曲)','Listen to other versions (2026 version, marching versions)'],
     h_game:['牛久の里のカッパ遊び','Kappa Fun in Ushiku Village'], game_text:['ひと休みに、カッパのゲームで遊べます。きゅうりを集めて、頭のお皿の水を守ろう!','Take a break with a little kappa game. Collect cucumbers and keep the dish on its head full of water!'], game_btn:['カッパの川泳ぎをあそぶ','Play Kappa River Swim'], rank_t:['みんなのベスト3','Top 3 players'], pts:['点',' pts'],
-    events_pdf_note:['旧PDFは掲載を取り下げました。最新の12月行事予定表は上の一覧をご確認ください。','The old PDF has been withdrawn. See the updated December schedule above.'], events_note:['これから約2か月の、主な行事です(日時・場所・行事名称)。','Main events for the next two months or so (date and time, place, event).'],
+    events_pdf_note:['今月の月間予定表は準備中です。','This month’s schedule is being prepared.'], events_note:['これから約2か月の、主な行事です(日時・場所・行事名称)。','Main events for the next two months or so (date and time, place, event).'],
     life_note:['最新の情報は、牛久市・茨城県警察の公式ホームページをご確認ください。犯罪情報マップは、スマホでは見られないことがあります(スマホは、県警の防犯アプリ「いばらきポリス」をお使いください)。','Please check the official websites of Ushiku City and Ibaraki Prefectural Police for the latest information. The linked pages are in Japanese. The crime map may not open on smartphones; on a phone, use the police app "Ibaraki Police".'],
     song_v26:['<strong>「本町のワクワク日和」</strong> <span style="color:var(--text-dim);font-size:0.95rem;">(2026年バージョン)</span>',
       '<strong>"Honmachi no Wakuwaku Biyori"</strong> <span style="color:var(--text-dim);font-size:0.95rem;">(2026 version)</span>'],
@@ -682,8 +692,13 @@
     if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
   }
   function todayStr() {
-    var d = new Date();
-    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    return new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
+  }
+  function newsVisible(it, td) {
+    var dates = it.schedule ? it.schedule[1].split(/[,〜]/).sort() : [];
+    var end = dates.length ? dates[dates.length - 1] : (it.until || '');
+    if (it.until && (!end || it.until < end)) end = it.until;
+    return !end || end >= td;
   }
   function isPast(date) {
     var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(date);
@@ -715,7 +730,7 @@
     var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(date);
     return m ? Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000) : null;
   }
-  function todayNum() { var d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
+  function todayNum() { return dayNum(todayStr()); }
   var CIRC_DAYS = 62;   // 回覧版に出す期間(約2か月)
   function circEvents(items) {
     var t0 = todayNum();
@@ -911,7 +926,10 @@
   }
   function renderPhotoNotes() {
     document.getElementById('hall-note').hidden = !!document.querySelectorAll('#hall-photos figure').length;
-    document.getElementById('events-pdf').textContent = ''; document.getElementById('events-pdf').hidden = true; document.getElementById('events-pdf-note').hidden = false;
+    var month = todayStr().slice(0,7), dec = document.getElementById('dec-schedule'), pdf = document.getElementById('events-pdf');
+    dec.hidden = dec.dataset.month !== month;
+    pdf.hidden = !pdf.querySelector('figure');
+    document.getElementById('events-pdf-note').hidden = !dec.hidden || !pdf.hidden;
     document.getElementById('photos-note').hidden = !!document.querySelectorAll('#photos-body figure, #news-photos figure').length;
   }
   function renderPhotos() {
@@ -921,9 +939,9 @@
       if (p.group === '区民会館') hp.appendChild(makeFigure(p));
       else if (p.group === '行事') pb.appendChild(makeFigure(p));
       else if (p.group === '写真ニュース') nb.appendChild(makeNews(p));
-      else if (p.group === '行事予定') { /* Old schedule images and PDFs are not published. */ }
-      else if (p.group === 'サークル予定') cp.appendChild(makeNews(p));
-      else if (p.group === 'サークル一覧') cl.appendChild(makeNews(p));
+      else if (p.group === '行事予定:' + todayStr().slice(0,7)) ep.appendChild(makeNews(p));
+      else if (p.group === 'サークル予定:' + todayStr().slice(0,7)) cp.appendChild(makeNews(p));
+      else if (p.group === 'サークル一覧') { /* Latest source is the individual circle cards. */ }
     });
     renderPhotoNotes();
   }
@@ -1002,7 +1020,7 @@
   });
 
 
-  var calY = (new Date()).getFullYear(), calM = (new Date()).getMonth(), calSel = null;
+  var calY = +todayStr().slice(0,4), calM = +todayStr().slice(5,7)-1, calSel = null;
   function allEvents() {
     return (data.pEvents || []).map(function (x) { return { date: x.date, time: '', place: '', text: x.text, en: x.en, placeEn: '' }; }).concat(data.events || []);
   }
@@ -1011,6 +1029,9 @@
     var grid = document.getElementById('cal-grid');
     if (!grid || !data.events) return;
     var en = lang === 'en', evs = allEvents(), byDay = {};
+    var nowMonth = todayStr().slice(0,7), chosenMonth = calY + '-' + pad2(calM + 1);
+    if (chosenMonth < nowMonth) { calY = +nowMonth.slice(0,4); calM = +nowMonth.slice(5,7)-1; calSel = null; chosenMonth = nowMonth; }
+    document.getElementById('cal-prev').disabled = chosenMonth <= nowMonth;
     evs.forEach(function (e) { var n = dayNum(e.date); if (n !== null) (byDay[n] = byDay[n] || []).push(e); });
     document.getElementById('cal-title').textContent = en ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][calM] + ' ' + calY : calY + '年' + (calM + 1) + '月';
     document.getElementById('cal-hint').textContent = en ? 'Tap a day with a red dot to see its events.' : '赤い点のある日を押すと、その日の行事が出ます。';
@@ -1049,13 +1070,15 @@
     var g = document.getElementById('circle-grid');
     if (!g || !data.circles) return;
     var yuKaraokeWasOpen = !!g.querySelector('#yu-karaoke-details[open]');
+    var openNames = Array.from(g.querySelectorAll('.circle[open]')).map(function(d){return d.dataset.name;});
     g.innerHTML = ''; 
     data.circles.forEach(function (c) {
-      var d = document.createElement('div'); d.className = 'circle';
-      var b = document.createElement('b'); b.textContent = (lang === 'en' && c.en) ? c.en : c.name; d.appendChild(b);
-      [c.where, (lang === 'en' && c.descEn) ? c.descEn : c.desc].forEach(function (t) {
-        if (!t) return; var sp = document.createElement('span'); sp.textContent = t; d.appendChild(sp);
-      });
+      var d = document.createElement('details'); d.className = 'circle'; d.dataset.name = c.name; d.open = openNames.indexOf(c.name) >= 0;
+      var summary = document.createElement('summary'), b = document.createElement('b'); b.textContent = (lang === 'en' && c.en) ? c.en : c.name; summary.appendChild(b); d.appendChild(summary);
+      var content = document.createElement('div'); content.className = 'circle-content'; d.appendChild(content);
+      if (c.when) { var when = document.createElement('p'); when.textContent = (lang === 'en' ? 'Schedule: ' : '活動日時：') + c.when; content.appendChild(when); }
+      var desc = document.createElement('p'); desc.textContent = (lang === 'en' && c.descEn) ? c.descEn : c.desc; content.appendChild(desc);
+      (data.photos || []).filter(function(p){return p.group === 'サークル:' + c.name;}).forEach(function(p){content.appendChild(makeFigure(p));});
       if (c.name === 'ユー楽団') {
         var practice = document.createElement('details'); practice.className = 'yu-karaoke-links'; practice.id = 'yu-karaoke-details';
         practice.open = yuKaraokeWasOpen;
@@ -1070,7 +1093,7 @@
           a.textContent = lang === 'en' ? item.en : item.ja; body.appendChild(a);
         });
         var hint = document.createElement('small'); hint.className = 'yu-music-note'; hint.textContent = lang === 'en' ? 'Free to watch. Ads may appear.' : '無料で楽しめます。広告が入る場合があります。'; body.appendChild(hint);
-        practice.appendChild(body); d.appendChild(practice);
+        practice.appendChild(body); content.appendChild(practice);
       }
       g.appendChild(d);
     });
@@ -1100,7 +1123,7 @@
     document.getElementById('refresh-btn').setAttribute('aria-label', lang === 'en' ? 'Load latest page' : '最新版を読み込む');
     var nl = document.getElementById('news-list'), el = document.getElementById('events-list');
     if (data.newsErr) nl.innerHTML = '<li class="empty"></li>', nl.firstChild.textContent = tx(X.newsFail);
-    else if (data.news) renderList(nl, (data.pNews || []).concat(data.news), tx(X.noNews), LIMIT, document.getElementById('news-more'), false);
+    else if (data.news) renderList(nl, (data.pNews || []).concat(data.news).filter(function(it){return newsVisible(it,todayStr());}), tx(X.noNews), LIMIT, document.getElementById('news-more'), false);
     if (data.eventsErr) el.innerHTML = '<li class="empty"></li>', el.firstChild.textContent = tx(X.eventsFail);
     else if (data.events) renderEvents(el, circEvents((data.pEvents || []).map(function (x) { return { date: x.date, time: '', place: '', text: x.text, en: x.en, placeEn: '' }; }).concat(data.events)), tx(X.noEvents));
     if (data.news && data.news.length && /^\d{4}-\d{1,2}-\d{1,2}/.test(data.news[0].date))
@@ -1175,14 +1198,11 @@
       return { name: p[0], when: p[1] || '', where: p[2] || '', desc: p[3] || '', en: p[4] || '', descEn: p[5] || '' };
     }).filter(function (x) { return x.name; });
   }).catch(function () { data.circles = []; }).then(render);
-  load('news.txt').then(function (t) { var td = todayStr(); var ym = td.slice(0, 7), pin = [], act = [], end = [];
-      parseItems(t).forEach(function (it) {
-        var u = it.until ? it.until.replace(/(\d{4})-(\d{1,2})-(\d{1,2})/, function (a, y, m, d) { return y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2); }) : '';
-        if (!u) pin.push(it);
-        else if (u >= td) act.push(it);
-        // Expired notices are archived in news.txt and no longer displayed.
-      });
-      data.news = pin.concat(act).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); }); }).catch(function () { data.newsErr = true; }).then(render);
+  load('news.txt').then(function(t){ data.news = parseItems(t).sort(function(a,b){return String(b.date || '').localeCompare(String(a.date || ''));}); }).catch(function(){data.newsErr=true;}).then(render);
+  var lastDay = todayStr();
+  function refreshDate() { if (lastDay !== todayStr()) { lastDay = todayStr(); render(); } }
+  setInterval(refreshDate, 30000);
+  document.addEventListener('visibilitychange', refreshDate);
   load('events.txt').then(function (t) { data.events = parseEvents(t); }).catch(function () { data.eventsErr = true; }).then(render);
   load('links.txt').then(function (text) {
     var groups = {};
