@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>本町行政区 かっぱビンゴ</title>
-<meta name="build" content="20261218-zoom-next">
+<meta name="build" content="20261218-zoom-history">
 <style>
 :root{color-scheme:dark;--bg:#102841;--card:#183953;--line:#456680;--text:#fff7e5;--muted:#d0e0e9;--gold:#ffdd79}
 *{box-sizing:border-box}
@@ -74,13 +74,24 @@ h1 span{display:block;color:#a7eac8;font-size:.65em;letter-spacing:.1em}
 /* お皿で番号が見えた後、会場の後方からも読める全画面表示へ */
 #number-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#ffdd79;color:#102841;overflow:hidden}
 #number-dialog::backdrop{background:#102841}
-#number-dismiss{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;padding:0 0 56px;border:0;border-radius:0;background:radial-gradient(ellipse at 50% 35%,#fff5c2 0,#ffdd79 60%,#ecb44b 100%);color:#102841;cursor:pointer;overflow:hidden}
+#number-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:5px;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 35%,#fff5c2 0,#ffdd79 60%,#ecb44b 100%)}
+#zoom-history-panel{background:#102841;color:#fff7e5;border-radius:10px;padding:6px 8px;max-height:46vh;overflow:auto}
+#zoom-history-caption{font-size:clamp(12px,1.7vw,20px);font-weight:700;margin:0 0 5px;text-align:left}
+#zoom-history,#history{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;padding:0;margin:0;list-style:none}
+#zoom-history li,#history li{display:grid;place-items:center;min-width:0;min-height:22px;height:clamp(22px,3.6vh,40px);font-size:clamp(12px,1.6vw,23px);font-weight:800;font-variant-numeric:tabular-nums;border-radius:5px}
+#zoom-history li{background:#31526c;color:#fff7e5}
+#zoom-history li.latest{background:#d4392e;color:white;outline:1px solid #fff7e5}
+@media(max-width:600px){#zoom-history,#history{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(min-width:601px) and (max-height:540px){#zoom-history,#history{grid-template-columns:repeat(25,minmax(0,1fr));gap:3px}#zoom-history li,#history li{height:22px;min-height:22px;font-size:14px}}
+@media(min-width:1300px){#zoom-history,#history{grid-template-columns:repeat(25,minmax(0,1fr))}}
+#number-dismiss{position:relative;width:100%;height:100%;min-height:0;display:grid;place-items:center;padding:0;container-type:size;border:0;border-radius:0;background:transparent;color:#102841;cursor:pointer;overflow:hidden}
 #zoom-value{display:block;font-size:min(69vw,65vh);font-weight:950;line-height:.95;letter-spacing:-.055em;font-variant-numeric:tabular-nums;transform-origin:center;white-space:nowrap}
-#zoom-hint{position:absolute;top:max(10px,env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:clamp(12px,2.4vw,20px);line-height:1.2;color:#263a49;font-weight:700}
-#zoom-next{position:absolute;z-index:1;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(85%,360px);min-height:52px;background:#102841;color:#fff7e5;border:2px solid #102841;font-size:clamp(16px,3vw,24px);box-shadow:0 4px 12px #10284135}
+#zoom-hint{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:clamp(11px,1.7vw,16px);line-height:1.2;color:#263a49;font-weight:700}
+#zoom-next{position:relative;justify-self:center;width:min(85%,360px);min-height:52px;background:#102841;color:#fff7e5;border:2px solid #102841;font-size:clamp(16px,3vw,24px);box-shadow:0 4px 12px #10284135}
 #zoom-next:disabled{opacity:.68;cursor:default}
 #number-dismiss:focus-visible{outline:4px solid #102841;outline-offset:-6px}
-@supports(height:100dvh){#zoom-value{font-size:min(69vw,65dvh)}}
+@supports(height:100dvh){#zoom-value{font-size:min(69vw,55dvh)}}
+@supports(font-size:1cqh){#zoom-value{font-size:min(69vw,85cqh)}}
 </style>
 </head>
 <body>
@@ -90,6 +101,10 @@ h1 span{display:block;color:#a7eac8;font-size:.65em;letter-spacing:.1em}
   <button id="fullscreen" type="button" hidden>全画面</button>
 </header>
 <h1><span>本町行政区</span> かっぱビンゴ</h1>
+<details open>
+  <summary>出た順番</summary>
+  <ol class="numbers" id="history"></ol>
+</details>
 <section class="draw" aria-label="抽選">
   <p>今回の番号</p>
   <div class="stage">
@@ -140,16 +155,16 @@ h1 span{display:block;color:#a7eac8;font-size:.65em;letter-spacing:.1em}
 </div>
 <button type="button" id="undo-reset" hidden>前の抽選に戻す<small id="previous-info"></small></button>
 <p id="save-warning" role="status" hidden>このブラウザでは抽選履歴を保存できません。ページを閉じると履歴が消えます。</p>
-<details open>
-  <summary>出た順番</summary>
-  <ol class="numbers" id="history"></ol>
-</details>
 <details>
   <summary>番号一覧</summary>
   <ul class="numbers board" id="board"></ul>
 </details>
 </main>
 <dialog id="number-dialog" aria-label="今回の抽選番号">
+  <div id="zoom-history-panel">
+    <p id="zoom-history-caption">出た番号（抽選順）</p>
+    <ol id="zoom-history" aria-label="これまでに出た番号"></ol>
+  </div>
   <button type="button" id="number-dismiss" aria-label="大きな番号表示を閉じる">
     <span id="zoom-value" aria-hidden="true"></span>
     <span id="zoom-hint">番号をタップして戻る</span>
@@ -169,6 +184,8 @@ const zoomDialog = document.querySelector('#number-dialog');
 const zoomValue = document.querySelector('#zoom-value');
 const zoomDismiss = document.querySelector('#number-dismiss');
 const zoomNext = document.querySelector('#zoom-next');
+const zoomHistory = document.querySelector('#zoom-history');
+const zoomHistoryCaption = document.querySelector('#zoom-history-caption');
 function drawBusy(){return Boolean(drawTimer || zoomTimer || zoomDialog.open);}
 function showNumberZoom(number){
   zoomTimer = 0;
@@ -284,12 +301,15 @@ function render() {
   previousInfo.textContent = previous.length
     ? previous.length + '個 抽選済み　最後は' + previous.at(-1) + '番'
     : '';
-  historyList.replaceChildren(...drawn.map(number => {
+  function calledItems(){return drawn.map(number => {
     const item = document.createElement('li');
     item.textContent = number;
     if (number === latest) item.className = 'latest';
     return item;
-  }));
+  });}
+  historyList.replaceChildren(...calledItems());
+  zoomHistory.replaceChildren(...calledItems());
+  zoomHistoryCaption.textContent = '出た番号（抽選順） ' + drawn.length + ' / ' + maxNumber;
   board.replaceChildren(...allNumbers.map(number => {
     const item = document.createElement('li');
     const called = drawn.includes(number);
