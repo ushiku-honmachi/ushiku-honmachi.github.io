@@ -922,7 +922,10 @@
     document.getElementById('nav-life').hidden = !lifeCount;
     var pl = document.getElementById('place-body');
     pl.innerHTML = '';
-    var ps = groups['場所'];
+    var ps = (groups['場所'] || []).filter(function (x) {
+      return (x.label || '').replace(/\s/g, '') !== '本町区民会館の地図を開く';
+    });
+    pl.hidden = !ps.length;
     if (ps && ps.length) {
       var box3 = document.createElement('div');
       box3.className = 'btns';
