@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>本町行政区 かっぱビンゴ</title>
-<meta name="build" content="20261219-large-numbers">
+<meta name="build" content="20261219-seasons">
 <style>
 :root{color-scheme:dark;--bg:#102841;--card:#183953;--line:#456680;--text:#fff7e5;--muted:#d0e0e9;--gold:#ffdd79}
 *{box-sizing:border-box}
@@ -93,6 +93,16 @@ h1 span{display:block;color:#a7eac8;font-size:.65em;letter-spacing:.1em}
 #number-dismiss:focus-visible{outline:4px solid #102841;outline-offset:-6px}
 @supports(height:100dvh){#zoom-value{font-size:min(83vw,60dvh)}}
 @supports(font-size:1cqh){#zoom-value{font-size:min(85cqw,calc(114cqh - 30px))}}
+.seasons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;max-width:510px}
+.seasons button{font-size:clamp(20px,3vw,25px);padding:6px 2px;border:2px solid #8aaac2;min-height:50px}
+.seasons button[aria-pressed=true]{background:var(--gold);color:#102841;border-color:white}
+.seasons button[aria-pressed=true]::before{content:'✓';font-size:.75em;margin-right:3px}
+[data-season=summer] .draw{background:radial-gradient(ellipse at 58% 38%,#138584,#104765 78%)}
+[data-season=autumn] .draw{background:radial-gradient(ellipse at 58% 38%,#ac5522,#502638 78%)}
+[data-season=winter] .draw{background:radial-gradient(circle,#ffffff88 1px,transparent 2px) 0 0/52px 46px,radial-gradient(circle,#ffffff55 1px,transparent 2px) 18px 17px/73px 66px,radial-gradient(ellipse at 58% 38%,#507fac,#162f57 78%)}
+.draw p{color:white}
+.costume{display:none}
+[data-season=summer] .summer,[data-season=autumn] .autumn,[data-season=winter] .winter{display:inline}
 </style>
 </head>
 <body>
@@ -102,6 +112,11 @@ h1 span{display:block;color:#a7eac8;font-size:.65em;letter-spacing:.1em}
   <button id="fullscreen" type="button" hidden>全画面</button>
 </header>
 <h1><span>本町行政区</span> かっぱビンゴ</h1>
+<div class="seasons" role="group" aria-label="かっぱの季節">
+  <button type="button" data-theme="summer">🌻 夏</button>
+  <button type="button" data-theme="autumn">🍁 秋</button>
+  <button type="button" data-theme="winter">❄️ 冬</button>
+</div>
 <details open>
   <summary>出た順番</summary>
   <ol class="numbers" id="history"></ol>
@@ -128,6 +143,12 @@ h1 span{display:block;color:#a7eac8;font-size:.65em;letter-spacing:.1em}
         <ellipse cx="32" cy="70" rx="18" ry="21" fill="#4fc361"/>
         <ellipse cx="32" cy="74" rx="15.5" ry="14" fill="#fff6c7"/>
         <text x="32" y="79" fill="#164a35" text-anchor="middle" font-size="13" font-weight="900" font-family="sans-serif">本町</text>
+        <g class="costume winter">
+          <path d="M45 59Q53 66 53 80" stroke="#d52d46" stroke-width="7" fill="none"/>
+          <path d="M49 74L56 73M49 77L56 76" stroke="#ffdeb1" stroke-width="1.4"/>
+          <path d="M16 55Q32 64 48 55" fill="none" stroke="#ef394b" stroke-width="8" stroke-linecap="round"/>
+          <path d="M16 56Q32 65 48 56" fill="none" stroke="#ffdc9d" stroke-width="1.4"/>
+        </g>
         <g class="head">
           <ellipse cx="32" cy="39" rx="23" ry="19" fill="#63d375"/>
           <path fill="#263a30" d="M10 35Q9 18 32 18T54 35L46 29L44 33L38 28L33 32L27 28L21 33L19 29Z"/>
@@ -138,6 +159,14 @@ h1 span{display:block;color:#a7eac8;font-size:.65em;letter-spacing:.1em}
           <g fill="#ffaaa0"><ellipse cx="16" cy="46" rx="4" ry="2.2"/><ellipse cx="48" cy="46" rx="4" ry="2.2"/></g>
           <path d="M23 48Q32 41 41 48Q32 59 23 48Z" fill="#ffd34c" stroke="#b47617" stroke-width=".7"/>
           <path d="M24 48Q32 51 40 48" stroke="#ad6915" fill="none"/>
+          <g class="costume summer" transform="translate(51 32)">
+            <circle r="5.5" fill="#ffb211" stroke="#ffe251" stroke-width="4" stroke-dasharray="1 2.45" stroke-linecap="round"/>
+            <circle r="3.5" fill="#82411d"/>
+          </g>
+          <g class="costume autumn" transform="translate(51 32) rotate(32)">
+            <path d="M0 -10L2 -4L6 -7L5 -1L10 -2L5 4L6 6L0 5L-6 6L-5 4L-10 -2L-5 -1L-6 -7L-2 -4Z" fill="#e4401e" stroke="#ffbf47" stroke-width=".8"/>
+            <path d="M0 -6V9M-5 0L0 4L5 0" fill="none" stroke="#ffca62"/>
+          </g>
         </g>
       </svg>
       <output id="current" class="number" aria-live="polite">—</output>
@@ -174,6 +203,25 @@ h1 span{display:block;color:#a7eac8;font-size:.65em;letter-spacing:.1em}
 </dialog>
 <script src="bingo-drum-ja.js?v=1"></script>
 <script>
+(() => {
+  const buttons = [...document.querySelectorAll('.seasons button')];
+  const key = 'honmachi-bingo-season';
+  const month = new Date().getMonth()+1;
+  let choice = month>=9 && month<=11 ? 'autumn' : month>=5 && month<=8 ? 'summer' : 'winter';
+  try {
+    const saved = localStorage.getItem(key);
+    if (buttons.some(b=>b.dataset.theme===saved)) choice=saved;
+  } catch {}
+  function select(theme){
+    document.body.dataset.season=theme;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===theme)));
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>{
+    select(b.dataset.theme);
+    try { localStorage.setItem(key,b.dataset.theme); } catch {}
+  }));
+  select(choice);
+})();
 const maxNumber = 75;
 const storageKey = 'honmachi-bingo-draw-v1';
 const allNumbers = Array.from({length: maxNumber}, (_, index) => index + 1);
