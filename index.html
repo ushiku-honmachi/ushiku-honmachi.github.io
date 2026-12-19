@@ -426,7 +426,7 @@
     </div>
     <div class="card pad intro">
       <p data-i="about3"><strong>新しくお引越しされた方へ</strong><br>
-      区の活動や、加入のことなど、分からないことは、お気軽にお問い合わせください。</p>
+      区の活動や、加入のことなど、分からないことは、区民会館にお問い合わせください。</p>
       <div id="contact-body" style="margin-top:14px;"></div>
     </div>
   </section>
@@ -642,7 +642,7 @@
     lyrics:['歌詞を見る','Show lyrics (Japanese)'], dl:['曲をダウンロード','Download the song'],
     about1:['このホームページは、牛久市 本町行政区が、地域のみなさまにお知らせや行事の情報をお届けするためのものです。','This website is run by Honmachi District, Ushiku City, to share news and event information with local residents.'],
     about2:['本町行政区では、区民会館の清掃や環境整備、防犯パトロール、募金活動、バーベキュー大会などの地域の行事を、区民の協力で行っています。','Honmachi District carries out local activities with the cooperation of residents, such as cleaning and maintaining the community hall, crime-prevention patrols, charity fund drives and barbecue parties.'],
-    about3:['<strong>新しくお引越しされた方へ</strong><br>区の活動や、加入のことなど、分からないことは、お気軽にお問い合わせください。','<strong>For newcomers</strong><br>If you have any questions about our activities or about joining, please feel free to contact us.'],
+    about3:['<strong>新しくお引越しされた方へ</strong><br>区の活動や、加入のことなど、分からないことは、区民会館にお問い合わせください。','<strong>For newcomers</strong><br>If you have any questions about our activities or about joining, please contact the community hall.'],
     footer1:['牛久市 本町行政区','Honmachi District, Ushiku City'],
     footer3:['このホームページには、個人の情報は掲載していません。','This website does not publish any personal information.'],
     loading:['読み込み中です…','Loading…'],
@@ -657,7 +657,6 @@
     eventsFail:['行事予定を読み込めませんでした。','Could not load the events.'],
     more:['もっと見る(あと %n件)','Show more (%n more)'],
     updated:['最終更新: ','Last updated: '],
-    contactNone:['お問い合わせ先は、準備中です。','Contact information is being prepared.'],
     mail:['メールを送る','Send email'], map:['【地図を開く】','[Open map]'], link:['詳しくはこちら','More info'],
     g_gomi:['ごみ出し','Garbage disposal'], g_bosai:['防災・安全','Disaster prevention & safety'], g_bouhan:['防犯(犯罪・不審者の情報)','Crime prevention (crime and suspicious-person info)'],
     g_aed:['AED設置場所','AED locations'],
@@ -899,9 +898,10 @@
     var contact = document.getElementById('contact-body');
     lifeBody.innerHTML = '';
     contact.innerHTML = '';
+    contact.hidden = false;
     if (!data.links) {
       document.getElementById('nav-life').hidden = true;
-      contact.textContent = tx(X.contactNone);
+      contact.hidden = true;
       return;
     }
     var groups = data.links, lifeCount = 0;
@@ -936,7 +936,7 @@
       cs.forEach(function (x) { box2.appendChild(makeBtn(lang === 'en' && x.en ? x.en : x.label, x.url, false)); });
       contact.appendChild(box2);
     } else {
-      contact.textContent = tx(X.contactNone);
+      contact.hidden = true;
     }
   }
 
