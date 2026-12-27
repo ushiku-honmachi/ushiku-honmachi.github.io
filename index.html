@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="本町行政区">
-<meta name="build" content="20261218i">
+<meta name="build" content="20261227a">
 <script>
 /* 古いページが残っていたら、自動で最新に読み込み直す(開いた時と、アプリに戻った時) */
 (function () {
@@ -204,6 +204,8 @@
   .list li.past .place { color: var(--text-dim); }
   .news-photos figure { margin:0 auto 18px; max-width:560px; }
   #events-pdf figure { max-width:820px; }
+  #news-list li.news-recent { border:2px solid #e5322d; border-radius:8px; padding:12px; margin:8px 0; }
+  #news-list li.news-recent:last-child { border-bottom:2px solid #e5322d; }
   #events-pdf figcaption a { display:inline-block; padding:8px 4px; font-weight:bold; }
   .news-photos img { display:block; width:100%; height:auto; border-radius:8px; border:3px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.18); }
   .news-photos figcaption { font-size:.95rem; margin-top:6px; line-height:1.6; text-align:center; }
@@ -558,6 +560,7 @@
     <p class="note" data-i="events_note">これから約2か月の、主な行事です(日時・場所・行事名称)。</p>
     </div>
     <div class="group-title" style="margin-top:26px;" data-i="h_news">お知らせ</div>
+    <div class="card"><ul class="list" id="news-list"><li class="empty" data-i="loading">読み込み中です…</li></ul></div>
     <div class="news-photos" id="events-pdf" hidden style="margin:12px 0 18px;"></div>
     <p class="note" id="events-pdf-note" hidden data-i="events_pdf_note">今月の月間予定表は準備中です。</p>
   </section>
@@ -997,15 +1000,19 @@
   function renderPhotos() {
     var hp = document.getElementById('hall-photos'), pb = document.getElementById('photos-body'), nb = document.getElementById('news-photos'), ep = document.getElementById('events-pdf'), cp = document.getElementById('circles-pdf'), cl = document.getElementById('circles-list');
     hp.innerHTML = ''; pb.innerHTML = ''; nb.innerHTML = ''; ep.innerHTML = ''; cp.innerHTML = ''; cl.innerHTML = '';
+    var month = todayStr().slice(0,7), parts = month.split('-');
+    var next = new Date(Date.UTC(+parts[0], +parts[1], 1)).toISOString().slice(0,7);
+    var currentSchedule = false;
     (data.photos || []).forEach(function (p) {
       if (p.group === '区民会館') hp.appendChild(makeFigure(p));
       else if (p.group === '行事') pb.appendChild(makeFigure(p));
       else if (p.group === '写真ニュース') nb.appendChild(makeNews(p));
-      else if (p.group === '行事予定:' + todayStr().slice(0,7)) ep.appendChild(makeNews(p));
+      else if (p.group === '行事予定:' + month) { ep.appendChild(makeNews(p)); currentSchedule = true; }
+      else if (p.group === '行事予定:' + next) ep.appendChild(makeNews(p));
       else if (p.group === 'サークル予定:' + todayStr().slice(0,7)) cp.appendChild(makeNews(p));
       else if (p.group === 'サークル一覧') { /* Latest source is the individual circle cards. */ }
     });
-    if (!ep.firstElementChild && todayStr().slice(0,7) === '2026-12') {
+    if (!currentSchedule && month === '2026-12') {
       ep.appendChild(makeNews({file:'events-2026-12.svg',cap:'12月の行事予定表',en:'December 2026 schedule'}));
     }
     renderPhotoNotes();
@@ -1228,6 +1235,9 @@
     document.getElementById('lang-btn').textContent = lang === 'en' ? '日本語' : 'English';
     document.getElementById('refresh-btn').textContent = lang === 'en' ? '⟳ Refresh' : '⟳ 更新';
     document.getElementById('refresh-btn').setAttribute('aria-label', lang === 'en' ? 'Load latest page' : '最新版を読み込む');
+    var notices = document.getElementById('news-list');
+    if (data.news || data.pNews) renderList(notices, orderNews((data.news || []).concat(data.pNews || []), todayStr()), tx(X.noNews));
+    else if (data.newsErr) { notices.innerHTML = '<li class="empty"></li>'; notices.firstChild.textContent = tx(X.newsFail); }
     var el = document.getElementById('events-list');
     if (data.eventsErr) el.innerHTML = '<li class="empty"></li>', el.firstChild.textContent = tx(X.eventsFail);
     else if (data.events) renderEvents(el, circEvents((data.pEvents || []).map(function (x) { return { date: x.date, time: '', place: '', text: x.text, en: x.en, placeEn: '' }; }).concat(data.events)), tx(X.noEvents));

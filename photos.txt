@@ -20,9 +20,12 @@
 トップ | top-sakura.jpg | 牛久沼のほとりの桜 | Cherry blossoms by Lake Ushiku-numa
 トップ | top-ushiku-numa.jpg | 牛久沼の夕暮れ(かっぱの像) | Sunset over Lake Ushiku-numa (kappa statue)
 トップ | top-chateau.jpg | 牛久シャトー | Ushiku Chateau
+写真ニュース | photo-news-2026-12-13.jpg | 本町写真ニュース（令和8年12月13日・餅つき大会） | Honmachi Photo News (Dec 13, 2026: Rice-cake pounding event)
 写真ニュース | photo-news-2026-10.jpg | 本町写真ニュース(令和8年10月:運動会・BBQ大会) | Honmachi Photo News (Oct 2026: Sports Day and BBQ)
 # 旧サークル一覧は非掲載（最新の個別カードに移行）
 区民会館 | kumin-kaikan.jpg | 本町区民会館 | Honmachi Community Hall
 
 # 月間予定PDFの画像: 行事予定:2027-01 | events-2027-01.jpg | 1月の行事予定（同名PDFも配置する）
 # サークル写真: サークル:飛翔 | hisho-01.jpg | 活動の様子（公開許可を得た写真を使用）
+
+行事予定:2027-01 | events-2027-01.jpg | 令和9年1月の行事予定表 | January 2027 schedule

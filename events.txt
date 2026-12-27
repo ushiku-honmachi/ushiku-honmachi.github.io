@@ -23,7 +23,7 @@
 2026-11-29 | 8:30〜 | 第二小学校 | 各行政区の役員による合同防災訓練(避難所立ち上げ訓練) | Joint disaster drill by district officers (shelter set-up drill) | Ushiku 2nd Elementary School
 2026-12-15 | | | 【締切】区長候補者の受付(「本町区長就任希望届」を班長さんへ提出) | [Deadline] Applications for district head candidates (submit the application form to your group leader) |
 2026-12-20 | | 区民会館 | 【班長さんへ】区長就任希望届の提出期限(区民会館へ。区民会館のポストに入れても大丈夫です) | [Group leaders] Deadline to deliver the applications to the community hall (the hall's mailbox is fine) | Community hall
-2027-01-16 | 10:00〜 | 区民会館 | 班長会議(次期区長の候補者を推薦します) | Group leaders' meeting (the next district head candidate will be recommended) |
+2027-01-16 | 10:00〜 | 区民会館 | 第4回班長会議（新年班長会議・次期区長の候補者を推薦） | 4th group leaders' meeting (New Year meeting; recommendation of the next district head candidate) | Community hall
 2026-11-30 | | | 【締切】二小学区地区 親睦ゴルフ大会の参加申込(6組24名、定員になり次第締切。申込書は回覧をご覧ください) | [Deadline] Entries for the Ni-shogaku area friendly golf tournament (6 groups / 24 players, closing when full; see the circular for the entry form) |
 2027-01-18 | 8:42スタート | 江戸崎カントリークラブ(南コース) | 二小学区地区 第2回 親睦ゴルフ大会(参加費3,000円・プレー費8,750円(税込)・プレー後に表彰と懇親会) | 2nd friendly golf tournament of the Ni-shogaku area districts (entry 3,000 yen, green fee 8,750 yen incl. tax; awards and social gathering after play) | Edosaki Country Club (South Course)
 
@@ -42,3 +42,19 @@
 2026-12-08 | 14:00〜 | 牛久二小〜 | 社協合同 下校見守り（スマイルサポーターによる1・2年生の下校見守り） | Joint school dismissal watch | Ushiku 2nd Elementary School
 2026-12-10 | 15:00〜 | 防犯パトロール | 本町 下校見守り（区内パトロールとゴミ拾い） | Honmachi safety patrol and litter collection | Safety patrol
 2026-12-15 | 14:00〜 | 牛久二小〜 | 社協合同 下校見守り（スマイルサポーターによる1・2年生の下校見守り） | Joint school dismissal watch | Ushiku 2nd Elementary School
+
+# ---- 令和9年1月の回覧 ----
+2026-12-30 | | 区民会館 | 【休館】年末年始（1月3日まで） | Holiday closure (through Jan 3) | Community hall
+2026-12-31 | | 区民会館 | 【休館】年末年始（1月3日まで） | Holiday closure (through Jan 3) | Community hall
+2027-01-01 | | 区民会館 | 【休館】年末年始（1月3日まで） | Holiday closure (through Jan 3) | Community hall
+2027-01-02 | | 区民会館 | 【休館】年末年始（1月3日まで） | Holiday closure (through Jan 3) | Community hall
+2027-01-03 | | 区民会館 | 【休館】年末年始（1月3日まで） | Holiday closure (through Jan 3) | Community hall
+2027-01-09 | 10:00〜 | 区民会館 | 区民会館清掃（班長さん交代で実施・6・7・8・9・10班） | Community hall cleaning (group leaders take turns: groups 6–10) | Community hall
+2027-01-12 | 14:00〜 | 牛久二小〜 | 社協合同 下校見守り（スマイルサポーターによる1・2年生の下校見守り） | Joint school dismissal watch for grades 1 and 2 by Smile Supporters | Ushiku 2nd Elementary School
+2027-01-14 | 15:00〜 | 防犯パトロール | 本町 下校見守り（本町防犯パトロール隊による区内パトロールとゴミ拾い） | Honmachi school dismissal watch, safety patrol and litter collection | Safety patrol
+2027-01-16 | 13:00〜 | 区民会館 | シニアクラブ定例会（会議と親睦会） | Senior Club regular meeting and social gathering | Community hall
+2027-01-19 | 14:00〜 | 牛久二小〜 | 社協合同 下校見守り（スマイルサポーターによる1・2年生の下校見守り） | Joint school dismissal watch for grades 1 and 2 by Smile Supporters | Ushiku 2nd Elementary School
+2027-01-23 | 10:00〜 | 区民会館 | 区民会館清掃（班長さん交代で実施・6・7・8・9・10班） | Community hall cleaning (group leaders take turns: groups 6–10) | Community hall
+2027-01-23 | 14:00〜 | 区民会館 | 運営委員会・役員会（役員の打ち合わせ会議） | Steering committee and officers' meeting | Community hall
+2027-01-26 | 14:00〜 | 牛久二小〜 | 社協合同 下校見守り（スマイルサポーターによる1・2年生の下校見守り） | Joint school dismissal watch for grades 1 and 2 by Smile Supporters | Ushiku 2nd Elementary School
+2027-01-30 | 13:00〜 | 生学センター | 市社会福祉大会（社協委員等による社会福祉表彰等） | City Social Welfare Convention (social welfare awards, etc.) | Lifelong Learning Center
